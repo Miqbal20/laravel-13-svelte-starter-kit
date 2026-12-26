@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8fafc" />
+  <meta name="description" content="Manage your projects in Nova." />
+  <title>Projects | Nova</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+          colors: { brand: { 50:'#eef2ff',100:'#e0e7ff',200:'#c7d2fe',300:'#a5b4fc',400:'#818cf8',500:'#6366f1',600:'#4f46e5',700:'#4338ca',900:'#1e1b4b' } },
+          boxShadow: { soft: '0 10px 35px rgba(15, 23, 42, 0.06)' }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { -webkit-font-smoothing: antialiased; }
+    .bar { transform-origin: bottom; animation: grow .7s ease-out both; }
+    @keyframes grow { from { transform: scaleY(.15); opacity: .35; } to { transform: scaleY(1); opacity: 1; } }
+  </style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-900">
+<main class="min-h-screen">
+  <div class="min-h-screen lg:flex">
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 hidden w-64 border-r border-slate-200 bg-white lg:flex lg:flex-col">
+        <div class="flex h-20 items-center gap-3 border-b border-slate-100 px-6"><span class="grid h-9 w-9 place-items-center rounded-xl bg-brand-600 text-white">✦</span><span class="text-lg font-bold tracking-tight">nova<span class="text-brand-600">.</span></span></div>
+        <div class="px-4 pt-7"><p class="px-3 text-[11px] font-bold uppercase tracking-widest text-slate-400">Workspace</p>
+          <nav class="mt-3 space-y-1" aria-label="Dashboard navigation">
+            <a href="dashboard.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50 hover:text-slate-950"><span class="text-base">▦</span> Dashboard</a>
+            <a href="dashboard.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50 hover:text-slate-950"><span class="text-base">▧</span> Reports</a>
+          </nav>
+        </div>
+        <div class="mt-8 px-4"><p class="px-3 text-[11px] font-bold uppercase tracking-widest text-slate-400">Preferences</p><nav class="mt-3 space-y-1"><a href="settings.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50 hover:text-slate-950"><span class="text-base">⚙</span> Settings</a></nav></div>
+        <div class="mt-auto p-4"><div class="rounded-2xl bg-slate-50 p-4"><div class="flex items-center gap-2"><span class="grid h-7 w-7 place-items-center rounded-lg bg-brand-100 text-xs text-brand-700">✦</span><p class="text-xs font-semibold text-slate-800">Need a hand?</p></div><p class="mt-2 text-xs leading-5 text-slate-500">Visit our help center to learn more about your workspace.</p><a href="#contact" class="mt-3 inline-flex text-xs font-semibold text-brand-600 hover:text-brand-700">Get support →</a></div></div>
+      </aside>
+
+    <div class="min-w-0 flex-1 lg:pl-64">
+      <header class="sticky top-0 z-30 flex h-20 items-center justify-between border-b border-slate-200 bg-white/90 px-5 backdrop-blur sm:px-8">
+          <div class="flex items-center gap-3"><button id="mobile-menu" class="grid h-10 w-10 place-items-center rounded-lg border border-slate-200 text-slate-600 lg:hidden" aria-label="Toggle menu">☰</button><div class="lg:hidden"><a href="index.html" class="font-bold">nova<span class="text-brand-600">.</span></a></div><div class="hidden lg:block"><p class="text-sm font-semibold text-slate-900">Projects</p><p class="mt-0.5 text-xs text-slate-400">Workspace / Projects</p></div></div>
+          <div class="flex items-center gap-3 sm:gap-5"><div class="hidden items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 md:flex"><span class="text-slate-400">⌕</span><input id="global-search" class="w-36 bg-transparent text-xs outline-none placeholder:text-slate-400" placeholder="Search projects..." aria-label="Search projects" /><kbd class="rounded border border-slate-200 bg-white px-1.5 py-0.5 text-[10px] text-slate-400">⌘ K</kbd></div><button class="relative grid h-10 w-10 place-items-center rounded-xl text-slate-500 transition hover:bg-slate-100" aria-label="Notifications"><span class="text-lg">♧</span><span class="absolute right-2 top-2 h-2 w-2 rounded-full border-2 border-white bg-rose-500"></span></button><div class="flex items-center gap-3 border-l border-slate-200 pl-3 sm:pl-5"><span class="grid h-9 w-9 place-items-center rounded-full bg-amber-100 text-xs font-bold text-amber-700">JD</span><div class="hidden sm:block"><p class="text-xs font-semibold text-slate-800">Jordan Davis</p><p class="mt-0.5 text-[11px] text-slate-400">Administrator</p></div><button id="profile-menu" class="text-xs text-slate-400" aria-label="Profile menu">⌄</button></div></div>
+        </header>
+
+      <div class="mx-auto max-w-7xl px-5 py-8 sm:px-8">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><p class="text-sm text-slate-500">Workspace / Projects</p><h1 class="mt-2 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">Projects</h1><p class="mt-2 text-sm text-slate-500">Track progress and keep every initiative moving.</p></div><button id="new-project" class="inline-flex items-center justify-center rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700"><span class="mr-2 text-base">+</span> New project</button></div>
+
+        <section class="mt-8 grid gap-4 sm:grid-cols-3" aria-label="Project summary">
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><p class="text-sm font-medium text-slate-500">Total projects</p><p class="mt-3 text-3xl font-bold tracking-tight">24</p><p class="mt-1 text-xs text-slate-400">Across your workspace</p></article>
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><p class="text-sm font-medium text-slate-500">In progress</p><p class="mt-3 text-3xl font-bold tracking-tight">8</p><p class="mt-1 text-xs text-slate-400">Currently being worked on</p></article>
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><p class="text-sm font-medium text-slate-500">Completed</p><p class="mt-3 text-3xl font-bold tracking-tight">13</p><p class="mt-1 text-xs text-slate-400">Successfully delivered</p></article>
+        </section>
+
+        <section class="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div class="flex flex-col gap-4 border-b border-slate-100 p-5 sm:flex-row sm:items-center sm:justify-between sm:px-6"><div><h2 class="font-semibold text-slate-900">All projects</h2><p class="mt-1 text-xs text-slate-400">A complete view of your team's work</p></div><div class="flex flex-col gap-2 sm:flex-row"><div class="relative"><span class="pointer-events-none absolute left-3 top-2.5 text-slate-400">⌕</span><input id="project-search" type="search" placeholder="Search projects" class="w-full rounded-lg border border-slate-200 py-2 pl-8 pr-3 text-xs outline-none focus:border-brand-500 sm:w-48" /></div><select id="status-filter" class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-600 outline-none focus:border-brand-500"><option value="all">All statuses</option><option value="On track">On track</option><option value="In progress">In progress</option><option value="Planning">Planning</option><option value="Completed">Completed</option></select></div></div>
+          <div class="overflow-x-auto"><table class="w-full min-w-[760px] text-left"><thead class="bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-400"><tr><th class="px-6 py-3">Project</th><th class="px-6 py-3">Status</th><th class="px-6 py-3">Progress</th><th class="px-6 py-3">Due date</th><th class="px-6 py-3">Owner</th><th class="px-6 py-3">Actions</th></tr></thead><tbody id="projects-table" class="divide-y divide-slate-100 text-sm">
+            <tr data-status="On track"><td class="px-6 py-4"><div class="font-semibold text-slate-800">Website redesign</div><div class="mt-1 text-xs text-slate-400">Design & development</div></td><td class="px-6 py-4"><span class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700">On track</span></td><td class="px-6 py-4"><div class="flex items-center gap-3"><div class="h-1.5 w-24 overflow-hidden rounded-full bg-slate-100"><div class="h-full w-[75%] rounded-full bg-brand-500"></div></div><span class="text-xs text-slate-500">75%</span></div></td><td class="px-6 py-4 text-xs text-slate-500">Jan 12, 2027</td><td class="px-6 py-4 text-xs text-slate-600">Jordan Davis</td><td class="px-6 py-4"><button class="text-xs font-semibold text-brand-600 hover:text-brand-700" data-action="view">View details</button></td></tr>
+            <tr data-status="In progress"><td class="px-6 py-4"><div class="font-semibold text-slate-800">Mobile app planning</div><div class="mt-1 text-xs text-slate-400">Product strategy</div></td><td class="px-6 py-4"><span class="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700">In progress</span></td><td class="px-6 py-4"><div class="flex items-center gap-3"><div class="h-1.5 w-24 overflow-hidden rounded-full bg-slate-100"><div class="h-full w-[42%] rounded-full bg-brand-500"></div></div><span class="text-xs text-slate-500">42%</span></div></td><td class="px-6 py-4 text-xs text-slate-500">Jan 20, 2027</td><td class="px-6 py-4 text-xs text-slate-600">Morgan Lee</td><td class="px-6 py-4"><button class="text-xs font-semibold text-brand-600 hover:text-brand-700" data-action="view">View details</button></td></tr>
+            <tr data-status="Planning"><td class="px-6 py-4"><div class="font-semibold text-slate-800">Q4 product launch</div><div class="mt-1 text-xs text-slate-400">Marketing & release</div></td><td class="px-6 py-4"><span class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">Planning</span></td><td class="px-6 py-4"><div class="flex items-center gap-3"><div class="h-1.5 w-24 overflow-hidden rounded-full bg-slate-100"><div class="h-full w-[18%] rounded-full bg-brand-500"></div></div><span class="text-xs text-slate-500">18%</span></div></td><td class="px-6 py-4 text-xs text-slate-500">Feb 03, 2027</td><td class="px-6 py-4 text-xs text-slate-600">Alex Kim</td><td class="px-6 py-4"><button class="text-xs font-semibold text-brand-600 hover:text-brand-700" data-action="view">View details</button></td></tr>
+            <tr data-status="Completed"><td class="px-6 py-4"><div class="font-semibold text-slate-800">Brand identity</div><div class="mt-1 text-xs text-slate-400">Visual design system</div></td><td class="px-6 py-4"><span class="rounded-full bg-sky-50 px-2.5 py-1 text-xs font-medium text-sky-700">Completed</span></td><td class="px-6 py-4"><div class="flex items-center gap-3"><div class="h-1.5 w-24 overflow-hidden rounded-full bg-slate-100"><div class="h-full w-full rounded-full bg-emerald-500"></div></div><span class="text-xs text-slate-500">100%</span></div></td><td class="px-6 py-4 text-xs text-slate-500">Dec 18, 2026</td><td class="px-6 py-4 text-xs text-slate-600">Taylor Reed</td><td class="px-6 py-4"><button class="text-xs font-semibold text-brand-600 hover:text-brand-700" data-action="view">View details</button></td></tr>
+          </tbody></table></div>
+          <div id="empty-state" class="hidden px-6 py-12 text-center"><p class="font-semibold text-slate-800">No projects found</p><p class="mt-1 text-sm text-slate-500">Try changing your search or status filter.</p></div>
+          <div class="flex items-center justify-between border-t border-slate-100 px-5 py-4 sm:px-6"><p id="project-count" class="text-xs text-slate-400">Showing 4 of 24 projects</p><div class="flex gap-2"><button class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs text-slate-500" disabled>Previous</button><button class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs text-slate-500" disabled>Next</button></div></div>
+        </section>
+        <footer class="py-8 text-center text-xs text-slate-400">© <span data-year></span> Nova. All rights reserved.</footer>
+      </div>
+    </div>
+  <div id="mobile-sidebar-overlay" class="fixed inset-0 z-30 hidden bg-slate-950/30 lg:hidden"></div>
+  <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 hidden rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-lg" role="status"></div>
+</main>
+<script>
+  document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('mobile-sidebar-overlay');
+  document.getElementById('mobile-menu').addEventListener('click', () => { sidebar.classList.remove('hidden'); sidebar.classList.add('flex'); overlay.classList.remove('hidden'); });
+  function closeSidebar(){ sidebar.classList.add('hidden'); sidebar.classList.remove('flex'); overlay.classList.add('hidden'); }
+  overlay.addEventListener('click', closeSidebar);
+  const toast = document.getElementById('toast'); let toastTimer;
+  function showToast(message){ toast.textContent=message; toast.classList.remove('hidden'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>toast.classList.add('hidden'),2600); }
+  const searchInputs = [document.getElementById('project-search'), document.getElementById('global-search')].filter(Boolean);
+  const filter = document.getElementById('status-filter');
+  function filterProjects(){
+    const query = searchInputs.map(input=>input.value).find(value=>value.trim())?.toLowerCase() || '';
+    let visible=0;
+    document.querySelectorAll('#projects-table tr').forEach(row=>{
+      const matchesText=row.textContent.toLowerCase().includes(query);
+      const matchesStatus=filter.value==='all'||row.dataset.status===filter.value;
+      row.classList.toggle('hidden', !(matchesText&&matchesStatus));
+      if(matchesText&&matchesStatus) visible++;
+    });
+    document.getElementById('empty-state').classList.toggle('hidden', visible!==0);
+    document.getElementById('project-count').textContent=`Showing ${visible} of 24 projects`;
+  }
+  searchInputs.forEach(input=>input.addEventListener('input',()=>{searchInputs.forEach(other=>{if(other!==input) other.value=input.value;});filterProjects();}));
+  filter.addEventListener('change',filterProjects);
+  document.getElementById('new-project').addEventListener('click',()=>showToast('Connect this button to your create-project flow.'));
+  document.querySelectorAll('[data-action="view"]').forEach(button=>button.addEventListener('click',()=>showToast('Connect this action to your project details page.')));
+  document.getElementById('profile-menu').addEventListener('click',()=>showToast('Profile menu placeholder.'));
+</script>
+</body>
+</html>

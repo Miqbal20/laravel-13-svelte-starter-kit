@@ -1,6 +1,6 @@
 # ERD: Starter Application
 
-Source of truth: `database/migrations`. The three screens in the [PRD](prd.md) need **no new tables**.
+Source of truth: `database/migrations`. The screens in the [PRD](prd.md) need **no new tables**.
 
 ## 1. Application Tables
 
@@ -78,8 +78,10 @@ Used by the framework, with no relationship to application data.
 | Password reset     | `users.email`                   | `password_reset_tokens`, `users`   |
 | Dashboard overview | `users.name`, `users.email`     | —                                  |
 | Logout             | —                               | `sessions`, `users.remember_token` |
+| Projects           | Current session only            | —                                  |
+| Settings           | `users.name`, `users.email`     | `users` (name, email, password)    |
 
-Dashboard metrics, chart, activity and projects are static sample data and have no tables.
+Dashboard metrics, chart, activity and projects are static sample data and have no tables. The workspace, notification, photo and display name fields in the settings mockup are out of scope, so they need no columns.
 
 Two-factor authentication and passkeys are disabled (see the PRD). The `passkeys` table and the `two_factor_*` columns stay in the migrations, unused, so the features can be turned back on.
 

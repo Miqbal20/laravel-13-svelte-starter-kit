@@ -1,19 +1,19 @@
-# PRD: Nova Starter (Landing, Login, Dashboard)
+# PRD: Nova Starter
 
 | Field   | Value           |
 | ------- | --------------- |
 | Author  | Iqbal           |
 | Status  | Scope confirmed |
 | Date    | 2026-12-27      |
-| Version | 0.2             |
+| Version | 0.3             |
 
-Related: [ERD](erd.md) · [Phases](phases.md) · Mockups: [landing](../design/landing/index.html), [login](../design/auth/login.html), [dashboard](../design/dashboard/dashboard.html)
+Related: [ERD](erd.md) · [Phases](phases.md) · Mockups: [landing](../design/landing/index.html), [login](../design/auth/login.html), [dashboard](../design/dashboard/dashboard.html), [projects](../design/dashboard/projects.html), [settings](../design/dashboard/settings.html)
 
 ## 1. Overview
 
-**Nova** is a small starter application with three screens: a public landing page, a login page and an authenticated dashboard with an overview and logout. Later projects copy and extend it.
+**Nova** is a small starter application: a public landing page, a login page and an authenticated area with an overview, a projects list, settings and logout. The screens share a set of reusable components. Later projects copy and extend it.
 
-Stack: Laravel 13, Inertia 3, Svelte 5, TypeScript, Tailwind 4, SQLite, Fortify, Pest. Interface language: English.
+Stack: Laravel 13, Inertia 3, Svelte 5, TypeScript, Tailwind 4, SQLite, Fortify, Pest. Interface languages: English (default) and Indonesian.
 
 ## 2. Problem
 
@@ -36,8 +36,10 @@ The repository holds the official Svelte starter kit as generated: a default wel
 - Public registration, two-factor authentication and passkeys (disabled)
 - Demo account login and the "View demo dashboard" link
 - Social login
-- Dark theme on the three screens (the mockups define a light theme only)
-- Redesigning the settings screens
+- Translating the auth and settings screens in this step (they are translated when they are rebuilt)
+- Translating server messages into Indonesian (validation and auth errors stay English)
+- Creating, editing or viewing the details of a project
+- Workspace settings, notification preferences, profile photo and display name
 
 ## 5. Users
 
@@ -83,15 +85,54 @@ Accounts are created by a seeder or by hand, because registration is disabled.
 
 ### Dashboard (`/dashboard`)
 
-| ID  | Priority | Requirement                                                                                             |
-| --- | -------- | ------------------------------------------------------------------------------------------------------- |
-| D-1 | Must     | Only signed-in users with a verified email can open it                                                  |
-| D-2 | Must     | Follows the mockup: sidebar, header, four metrics, activity chart, recent activity, projects table      |
-| D-3 | Must     | Greeting and header show the signed-in user's name; the greeting follows the time of day                |
-| D-4 | Must     | The profile menu shows the user's email and a "Log out" action that ends the session and returns to `/` |
-| D-5 | Must     | Metrics, chart, activity and projects use static sample data kept in one place in the frontend          |
-| D-6 | Should   | On small screens the sidebar opens from a menu button                                                   |
-| D-7 | Could    | Controls without a feature (search, notifications, "New project", extra menu items) are visual only     |
+| ID  | Priority | Requirement                                                                                        |
+| --- | -------- | -------------------------------------------------------------------------------------------------- |
+| D-1 | Must     | Only signed-in users with a verified email can open it                                             |
+| D-2 | Must     | Follows the mockup: sidebar, header, four metrics, activity chart, recent activity, projects table |
+| D-3 | Must     | Greeting and header show the signed-in user's name; the greeting follows the time of day           |
+| D-4 | Must     | ### Shared components                                                                              |
+
+| ID  | Priority | Requirement                                                                             |
+| --- | -------- | --------------------------------------------------------------------------------------- |
+| C-1 | Must     | The primary color and focus ring of the existing UI components use the Nova brand color |
+| C-2 | Must     | Buttons come from one component with variants and sizes                                 |
+| C-3 | Must     | One table component with search, status filter, pagination and an empty state           |
+| C-4 | Must     | One modal component that traps focus and closes with Escape or the backdrop             |
+| C-5 | Should   | Stat card, status badge and form section components for the repeated mockup patterns    |
+
+### Language and theme
+
+| ID  | Priority | Requirement                                                                |
+| --- | -------- | -------------------------------------------------------------------------- |
+| T-1 | Must     | A button switches between light and dark; the choice is remembered         |
+| T-2 | Must     | Without a choice, the theme follows the operating system                   |
+| I-1 | Must     | A button switches between English and Indonesian; the choice is remembered |
+| I-2 | Must     | A missing translation fails the type check                                 |
+
+### Projects (`/projects`)
+
+| ID  | Priority | Requirement                                                                      |
+| --- | -------- | -------------------------------------------------------------------------------- |
+| P-1 | Must     | Only signed-in users with a verified email can open it                           |
+| P-2 | Must     | Follows the mockup: three summary cards and the projects table                   |
+| P-3 | Must     | Search and status filter work on the sample data, with an empty state            |
+| P-4 | Should   | The table paginates                                                              |
+| P-5 | Could    | "New project" and "View details" open a modal that says the feature is not built |
+
+### Settings (`/settings`)
+
+| ID  | Priority | Requirement                                                       |
+| --- | -------- | ----------------------------------------------------------------- |
+| S-1 | Must     | Profile and password settings follow the mockup's layout          |
+| S-2 | Must     | A user can update their name and email                            |
+| S-3 | Must     | A user can change their password after confirming the current one |
+| S-4 | Must     | Only fields that are really saved are shown                       |
+
+The profile menu shows the user's email and a "Log out" action that ends the session and returns to `/` |
+| D-5 | Must | Metrics, chart, activity and projects use static sample data kept in one place in the frontend |
+| D-6 | Should | On small screens the sidebar opens from a menu button |
+| D-7 | Could | Controls without a feature (search, notifications, "New project", Reports) are visual only |
+| D-8 | Must | The sidebar lists only Dashboard, Reports and Settings |
 
 The profile menu and logout are not drawn in the mockup, which shows a placeholder there.
 
@@ -131,3 +172,14 @@ flowchart LR
 | Registration        | Disabled                                             |
 | Extra auth features | Keep password reset; disable two-factor and passkeys |
 | Demo account        | Removed from landing and login                       |
+| Projects page       | Static sample data, like the dashboard               |
+| Settings page       | New layout, limited to name, email and password      |
+| Data table          | Own component, without a table library               |
+| Dark mode           | Supported, with a toggle (replaces "light only")     |
+| Languages           | English and Indonesian, without an i18n library      |
+| Sidebar menu        | Dashboard, Reports and Settings only                 |
+| Projects access     | From the dashboard links, not from the sidebar       |
+
+## 12. Open Questions
+
+- Keep "Delete account" from the starter kit on the new settings page? It is not in the mockup. Assumed: keep.
