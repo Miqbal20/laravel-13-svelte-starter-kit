@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8fafc" />
+  <meta name="description" content="Nova — a clean, simple starter template." />
+  <title>Dashboard | Nova</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#1e1b4b'
+            }
+          },
+          boxShadow: { soft: '0 10px 35px rgba(15, 23, 42, 0.06)' }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { -webkit-font-smoothing: antialiased; }
+    .bar { transform-origin: bottom; animation: grow .7s ease-out both; }
+    @keyframes grow { from { transform: scaleY(.15); opacity: .35; } to { transform: scaleY(1); opacity: 1; } }
+  </style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-900">
+<main id="dashboard-page" class="min-h-screen bg-slate-50">
+    <div class="min-h-screen lg:flex">
+      <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 hidden w-64 border-r border-slate-200 bg-white lg:flex lg:flex-col">
+        <div class="flex h-20 items-center gap-3 border-b border-slate-100 px-6"><span class="grid h-9 w-9 place-items-center rounded-xl bg-brand-600 text-white">✦</span><span class="text-lg font-bold tracking-tight">nova<span class="text-brand-600">.</span></span></div>
+        <div class="px-4 pt-7"><p class="px-3 text-[11px] font-bold uppercase tracking-widest text-slate-400">Workspace</p>
+          <nav class="mt-3 space-y-1" aria-label="Dashboard navigation">
+            <a href="dashboard.html" class="flex items-center gap-3 rounded-xl bg-brand-50 px-3 py-2.5 text-sm font-semibold text-brand-700"><span class="text-base">▦</span> Overview</a>
+            <a href="dashboard.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50 hover:text-slate-950"><span class="text-base">▤</span> Projects <span class="ml-auto rounded-md bg-slate-100 px-2 py-0.5 text-[11px] text-slate-500">8</span></a>
+            <a href="dashboard.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50 hover:text-slate-950"><span class="text-base">♧</span> Team</a>
+            <a href="dashboard.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50 hover:text-slate-950"><span class="text-base">▧</span> Reports</a>
+          </nav>
+        </div>
+        <div class="mt-8 px-4"><p class="px-3 text-[11px] font-bold uppercase tracking-widest text-slate-400">Preferences</p><nav class="mt-3 space-y-1"><a href="dashboard.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50 hover:text-slate-950"><span>⚙</span> Settings</a><a href="dashboard.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50 hover:text-slate-950"><span>?</span> Help center</a></nav></div>
+        <div class="mt-auto p-4"><div class="rounded-2xl bg-slate-50 p-4"><div class="flex items-center gap-2"><span class="grid h-7 w-7 place-items-center rounded-lg bg-brand-100 text-xs text-brand-700">✦</span><p class="text-xs font-semibold text-slate-800">Need a hand?</p></div><p class="mt-2 text-xs leading-5 text-slate-500">Visit our help center to learn more about your workspace.</p><a href="#contact" class="mt-3 inline-flex text-xs font-semibold text-brand-600 hover:text-brand-700">Get support →</a></div></div>
+      </aside>
+
+      <div class="min-w-0 flex-1 lg:pl-64">
+        <header class="sticky top-0 z-30 flex h-20 items-center justify-between border-b border-slate-200 bg-white/90 px-5 backdrop-blur sm:px-8">
+          <div class="flex items-center gap-3"><button id="mobile-menu" class="grid h-10 w-10 place-items-center rounded-lg border border-slate-200 text-slate-600 lg:hidden" aria-label="Toggle menu">☰</button><div class="lg:hidden"><a href="index.html" class="font-bold">nova<span class="text-brand-600">.</span></a></div><div class="hidden lg:block"><p class="text-sm font-semibold text-slate-900">Overview</p><p class="mt-0.5 text-xs text-slate-400">Workspace / Overview</p></div></div>
+          <div class="flex items-center gap-3 sm:gap-5"><div class="hidden items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 md:flex"><span class="text-slate-400">⌕</span><input class="w-36 bg-transparent text-xs outline-none placeholder:text-slate-400" placeholder="Search anything..." aria-label="Search" /><kbd class="rounded border border-slate-200 bg-white px-1.5 py-0.5 text-[10px] text-slate-400">⌘ K</kbd></div><button class="relative grid h-10 w-10 place-items-center rounded-xl text-slate-500 transition hover:bg-slate-100" aria-label="Notifications"><span class="text-lg">♧</span><span class="absolute right-2 top-2 h-2 w-2 rounded-full border-2 border-white bg-rose-500"></span></button><div class="flex items-center gap-3 border-l border-slate-200 pl-3 sm:pl-5"><span class="grid h-9 w-9 place-items-center rounded-full bg-amber-100 text-xs font-bold text-amber-700">JD</span><div class="hidden sm:block"><p class="text-xs font-semibold text-slate-800">Jordan Davis</p><p class="mt-0.5 text-[11px] text-slate-400">Administrator</p></div><button id="profile-menu" class="text-xs text-slate-400" aria-label="Profile menu">⌄</button></div></div>
+        </header>
+
+        <div class="mx-auto max-w-7xl px-5 py-8 sm:px-8">
+          <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><p id="dashboard-date" class="text-sm text-slate-500"></p><h1 class="mt-2 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">Good morning, Jordan <span>✦</span></h1><p class="mt-2 text-sm text-slate-500">Here's what's happening with your workspace today.</p></div><button id="new-project" class="inline-flex items-center justify-center rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700"><span class="mr-2 text-base">+</span> New project</button></div>
+
+          <section class="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Key metrics">
+            <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><div class="flex items-center justify-between"><p class="text-sm font-medium text-slate-500">Total projects</p><span class="grid h-9 w-9 place-items-center rounded-xl bg-brand-50 text-brand-600">▤</span></div><div class="mt-4 flex items-end justify-between"><p class="text-3xl font-bold tracking-tight text-slate-950">24</p><span class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">↑ 12.5%</span></div><p class="mt-2 text-xs text-slate-400">Compared to last month</p></article>
+            <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><div class="flex items-center justify-between"><p class="text-sm font-medium text-slate-500">Active tasks</p><span class="grid h-9 w-9 place-items-center rounded-xl bg-sky-50 text-sky-600">◷</span></div><div class="mt-4 flex items-end justify-between"><p class="text-3xl font-bold tracking-tight text-slate-950">18</p><span class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">↑ 8.2%</span></div><p class="mt-2 text-xs text-slate-400">Compared to last month</p></article>
+            <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><div class="flex items-center justify-between"><p class="text-sm font-medium text-slate-500">Team members</p><span class="grid h-9 w-9 place-items-center rounded-xl bg-amber-50 text-amber-600">♧</span></div><div class="mt-4 flex items-end justify-between"><p class="text-3xl font-bold tracking-tight text-slate-950">12</p><span class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">↑ 2 new</span></div><p class="mt-2 text-xs text-slate-400">Across all projects</p></article>
+            <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><div class="flex items-center justify-between"><p class="text-sm font-medium text-slate-500">Completion rate</p><span class="grid h-9 w-9 place-items-center rounded-xl bg-rose-50 text-rose-600">◉</span></div><div class="mt-4 flex items-end justify-between"><p class="text-3xl font-bold tracking-tight text-slate-950">86%</p><span class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">↑ 4.3%</span></div><p class="mt-2 text-xs text-slate-400">Compared to last month</p></article>
+          </section>
+
+          <div class="mt-6 grid gap-6 xl:grid-cols-[1.65fr_1fr]">
+            <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><div class="flex items-center justify-between"><div><h2 class="font-semibold text-slate-900">Activity overview</h2><p class="mt-1 text-xs text-slate-400">Your workspace activity over time</p></div><select class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-600 outline-none focus:border-brand-500"><option>Last 7 days</option><option>Last 30 days</option><option>Last 90 days</option></select></div>
+              <div class="mt-8 flex h-52 items-end gap-3 border-b border-slate-100 pb-0 sm:gap-5"><div class="flex h-full flex-1 flex-col justify-end gap-2"><div class="bar h-[43%] rounded-t-lg bg-brand-100"></div><span class="pb-2 text-center text-[10px] text-slate-400">Mon</span></div><div class="flex h-full flex-1 flex-col justify-end gap-2"><div class="bar h-[62%] rounded-t-lg bg-brand-200"></div><span class="pb-2 text-center text-[10px] text-slate-400">Tue</span></div><div class="flex h-full flex-1 flex-col justify-end gap-2"><div class="bar h-[52%] rounded-t-lg bg-brand-100"></div><span class="pb-2 text-center text-[10px] text-slate-400">Wed</span></div><div class="flex h-full flex-1 flex-col justify-end gap-2"><div class="bar h-[78%] rounded-t-lg bg-brand-300"></div><span class="pb-2 text-center text-[10px] text-slate-400">Thu</span></div><div class="flex h-full flex-1 flex-col justify-end gap-2"><div class="bar h-[66%] rounded-t-lg bg-brand-200"></div><span class="pb-2 text-center text-[10px] text-slate-400">Fri</span></div><div class="flex h-full flex-1 flex-col justify-end gap-2"><div class="bar h-[90%] rounded-t-lg bg-brand-500"></div><span class="pb-2 text-center text-[10px] text-slate-400">Sat</span></div><div class="flex h-full flex-1 flex-col justify-end gap-2"><div class="bar h-[72%] rounded-t-lg bg-brand-300"></div><span class="pb-2 text-center text-[10px] text-slate-400">Sun</span></div></div>
+            </section>
+
+            <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><div class="flex items-center justify-between"><div><h2 class="font-semibold text-slate-900">Recent activity</h2><p class="mt-1 text-xs text-slate-400">Latest workspace updates</p></div><button class="text-xs font-semibold text-brand-600 hover:text-brand-700">View all</button></div>
+              <div class="mt-6 space-y-5"><div class="flex gap-3"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-emerald-50 text-sm text-emerald-600">✓</span><div class="min-w-0 flex-1"><p class="text-sm text-slate-700"><span class="font-semibold">Alex Kim</span> completed a task</p><p class="mt-1 truncate text-xs text-slate-400">Website redesign · Homepage review</p><p class="mt-1 text-[11px] text-slate-400">12 minutes ago</p></div></div><div class="flex gap-3"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-sky-50 text-sm text-sky-600">＋</span><div class="min-w-0 flex-1"><p class="text-sm text-slate-700"><span class="font-semibold">Morgan Lee</span> created a project</p><p class="mt-1 truncate text-xs text-slate-400">Mobile app planning</p><p class="mt-1 text-[11px] text-slate-400">1 hour ago</p></div></div><div class="flex gap-3"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-amber-50 text-sm text-amber-600">↗</span><div class="min-w-0 flex-1"><p class="text-sm text-slate-700"><span class="font-semibold">Jordan Davis</span> updated a milestone</p><p class="mt-1 truncate text-xs text-slate-400">Q4 product launch</p><p class="mt-1 text-[11px] text-slate-400">3 hours ago</p></div></div><div class="flex gap-3"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-rose-50 text-sm text-rose-600">☆</span><div class="min-w-0 flex-1"><p class="text-sm text-slate-700"><span class="font-semibold">Taylor Reed</span> left a comment</p><p class="mt-1 truncate text-xs text-slate-400">Brand identity · Moodboard</p><p class="mt-1 text-[11px] text-slate-400">Yesterday</p></div></div></div>
+            </section>
+          </div>
+
+          <section class="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"><div class="flex items-center justify-between border-b border-slate-100 px-5 py-5 sm:px-6"><div><h2 class="font-semibold text-slate-900">Projects</h2><p class="mt-1 text-xs text-slate-400">A quick look at your active projects</p></div><button class="text-xs font-semibold text-brand-600 hover:text-brand-700">See all projects →</button></div><div class="overflow-x-auto"><table class="w-full min-w-[640px] text-left"><thead class="bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-400"><tr><th class="px-6 py-3">Project name</th><th class="px-6 py-3">Status</th><th class="px-6 py-3">Progress</th><th class="px-6 py-3">Due date</th><th class="px-6 py-3">Team</th></tr></thead><tbody class="divide-y divide-slate-100 text-sm"><tr><td class="px-6 py-4"><div class="font-semibold text-slate-800">Website redesign</div><div class="mt-1 text-xs text-slate-400">Design & development</div></td><td class="px-6 py-4"><span class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700">On track</span></td><td class="px-6 py-4"><div class="flex items-center gap-3"><div class="h-1.5 w-24 overflow-hidden rounded-full bg-slate-100"><div class="h-full w-[75%] rounded-full bg-brand-500"></div></div><span class="text-xs text-slate-500">75%</span></div></td><td class="px-6 py-4 text-xs text-slate-500">Jan 12, 2027</td><td class="px-6 py-4"><div class="flex -space-x-2"><span class="grid h-7 w-7 place-items-center rounded-full border-2 border-white bg-amber-100 text-[9px] font-bold text-amber-700">JD</span><span class="grid h-7 w-7 place-items-center rounded-full border-2 border-white bg-sky-100 text-[9px] font-bold text-sky-700">AK</span><span class="grid h-7 w-7 place-items-center rounded-full border-2 border-white bg-rose-100 text-[9px] font-bold text-rose-700">ML</span></div></td></tr><tr><td class="px-6 py-4"><div class="font-semibold text-slate-800">Mobile app planning</div><div class="mt-1 text-xs text-slate-400">Product strategy</div></td><td class="px-6 py-4"><span class="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700">In progress</span></td><td class="px-6 py-4"><div class="flex items-center gap-3"><div class="h-1.5 w-24 overflow-hidden rounded-full bg-slate-100"><div class="h-full w-[42%] rounded-full bg-brand-500"></div></div><span class="text-xs text-slate-500">42%</span></div></td><td class="px-6 py-4 text-xs text-slate-500">Jan 20, 2027</td><td class="px-6 py-4"><div class="flex -space-x-2"><span class="grid h-7 w-7 place-items-center rounded-full border-2 border-white bg-violet-100 text-[9px] font-bold text-violet-700">TR</span><span class="grid h-7 w-7 place-items-center rounded-full border-2 border-white bg-emerald-100 text-[9px] font-bold text-emerald-700">SK</span></div></td></tr><tr><td class="px-6 py-4"><div class="font-semibold text-slate-800">Q4 product launch</div><div class="mt-1 text-xs text-slate-400">Marketing & release</div></td><td class="px-6 py-4"><span class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">Planning</span></td><td class="px-6 py-4"><div class="flex items-center gap-3"><div class="h-1.5 w-24 overflow-hidden rounded-full bg-slate-100"><div class="h-full w-[18%] rounded-full bg-brand-500"></div></div><span class="text-xs text-slate-500">18%</span></div></td><td class="px-6 py-4 text-xs text-slate-500">Feb 03, 2027</td><td class="px-6 py-4"><div class="flex -space-x-2"><span class="grid h-7 w-7 place-items-center rounded-full border-2 border-white bg-amber-100 text-[9px] font-bold text-amber-700">JD</span><span class="grid h-7 w-7 place-items-center rounded-full border-2 border-white bg-sky-100 text-[9px] font-bold text-sky-700">AK</span></div></td></tr></tbody></table></div></section>
+          <footer class="py-8 text-center text-xs text-slate-400">© <span data-year></span> Nova. All rights reserved.</footer>
+        </div>
+      </div>
+    </div>
+    <div id="mobile-sidebar-overlay" class="fixed inset-0 z-30 hidden bg-slate-950/30 lg:hidden"></div>
+    <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 hidden rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-lg" role="status"></div>
+  </main>
+<script>
+  document.querySelectorAll('[data-year]').forEach((el) => {
+    el.textContent = new Date().getFullYear();
+  });
+
+  const dateElement = document.getElementById('dashboard-date');
+  dateElement.textContent = new Intl.DateTimeFormat('en-US', {
+    weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'
+  }).format(new Date());
+
+  // Demo interactions. Connect these handlers to your application logic.
+  const toast = document.getElementById('toast');
+  let toastTimeout;
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.remove('hidden');
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => toast.classList.add('hidden'), 2600);
+  }
+
+  document.getElementById('new-project').addEventListener('click', () => {
+    showToast('Connect this button to your create-project flow.');
+  });
+  document.getElementById('profile-menu').addEventListener('click', () => {
+    showToast('Profile menu placeholder.');
+  });
+
+  const mobileSidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('mobile-sidebar-overlay');
+  function closeMobileSidebar() {
+    mobileSidebar.classList.add('hidden');
+    mobileSidebar.classList.remove('flex');
+    overlay.classList.add('hidden');
+  }
+
+  document.getElementById('mobile-menu').addEventListener('click', () => {
+    mobileSidebar.classList.remove('hidden');
+    mobileSidebar.classList.add('flex');
+    mobileSidebar.classList.add('w-64');
+    overlay.classList.remove('hidden');
+  });
+  overlay.addEventListener('click', closeMobileSidebar);
+</script>
+</body>
+</html>
