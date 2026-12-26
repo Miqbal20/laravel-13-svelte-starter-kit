@@ -39,12 +39,12 @@ Requirement IDs refer to the [PRD](prd.md). Each phase ends with `composer ci:ch
 
 Every later screen includes both toggles and takes its text from `resources/js/lib/i18n/messages.ts`.
 
-## Phase 4: Login Page (A-1 to A-8)
+## Phase 4: Login Page (A-1 to A-8) — done
 
-- [ ] Disable registration, two-factor and passkeys in `config/fortify.php`
-- [ ] Remove or guard the frontend code that depends on the disabled features
-- [ ] Apply the mockup to `resources/js/pages/auth/Login.svelte` and its layout
-- [ ] Update the affected tests
+- [x] Disable registration, two-factor and passkeys in `config/fortify.php`
+- [x] Remove or guard the frontend code that depends on the disabled features
+- [x] Apply the mockup to `resources/js/pages/auth/Login.svelte` and its layout
+- [x] Update the affected tests
 
 **Exit:** all login requirements verified, including the error and rate-limit cases.
 

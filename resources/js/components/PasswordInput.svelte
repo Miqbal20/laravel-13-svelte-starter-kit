@@ -1,7 +1,6 @@
 <script lang="ts">
-    import Eye from '@lucide/svelte/icons/eye';
-    import EyeOff from '@lucide/svelte/icons/eye-off';
     import { Input } from '@/components/ui/input';
+    import { t } from '@/lib/i18n';
     import { cn } from '@/lib/utils';
 
     let { class: className = '', ...rest } = $props();
@@ -12,20 +11,15 @@
 <div class="relative">
     <Input
         type={showPassword ? 'text' : 'password'}
-        class={cn('pr-10', className)}
+        class={cn('pr-16', className)}
         {...rest}
     />
     <button
         type="button"
         onclick={() => (showPassword = !showPassword)}
-        class="text-muted-foreground hover:text-foreground focus-visible:ring-ring absolute inset-y-0 right-0 flex items-center rounded-r-md px-3 focus-visible:outline-none focus-visible:ring-[3px]"
-        aria-label={showPassword ? 'Hide password' : 'Show password'}
-        tabindex={-1}
+        class="absolute inset-y-0 right-0 rounded-r-xl px-4 text-xs font-semibold text-slate-500 hover:text-slate-800 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none dark:text-slate-400 dark:hover:text-slate-200"
+        aria-label={showPassword ? t('auth.hidePassword') : t('auth.showPassword')}
     >
-        {#if showPassword}
-            <EyeOff class="size-4" />
-        {:else}
-            <Eye class="size-4" />
-        {/if}
+        {showPassword ? t('auth.hide') : t('auth.show')}
     </button>
 </div>
