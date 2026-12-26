@@ -23,6 +23,7 @@
         query = $bindable(''),
         filter,
         pageSize = 10,
+        paginated = true,
         emptyTitle,
         emptyDescription,
     }: {
@@ -38,6 +39,8 @@
         query?: string;
         filter?: Filter;
         pageSize?: number;
+        /** Set to false to show every row without the page controls. */
+        paginated?: boolean;
         emptyTitle?: string;
         emptyDescription?: string;
     } = $props();
@@ -54,7 +57,7 @@
             filter?.value,
         ),
     );
-    const view = $derived(paginate(matches, page, pageSize));
+    const view = $derived(paginate(matches, page, paginated ? pageSize : matches.length || 1));
 
     // Start again from the first page when the search or filter changes.
     $effect(() => {
@@ -138,41 +141,43 @@
         </div>
     {/if}
 
-    <div
-        class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 dark:border-slate-800 px-5 py-4 sm:px-6"
-    >
-        <p class="text-xs text-slate-500 dark:text-slate-400" aria-live="polite">
-            {t('table.showing', {
-                from: view.from,
-                to: view.to,
-                total: view.total,
-            })}
-        </p>
-        <div class="flex items-center gap-2">
-            <Button
-                variant="outline"
-                size="sm"
-                class="border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300"
-                disabled={view.page <= 1}
-                onclick={() => (page = view.page - 1)}
-            >
-                {t('table.previous')}
-            </Button>
-            <span class="text-xs text-slate-500 dark:text-slate-400">
-                {t('table.page', {
-                    page: view.page,
-                    pageCount: view.pageCount,
+    {#if paginated}
+        <div
+            class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 dark:border-slate-800 px-5 py-4 sm:px-6"
+        >
+            <p class="text-xs text-slate-500 dark:text-slate-400" aria-live="polite">
+                {t('table.showing', {
+                    from: view.from,
+                    to: view.to,
+                    total: view.total,
                 })}
-            </span>
-            <Button
-                variant="outline"
-                size="sm"
-                class="border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300"
-                disabled={view.page >= view.pageCount}
-                onclick={() => (page = view.page + 1)}
-            >
-                {t('table.next')}
-            </Button>
+            </p>
+            <div class="flex items-center gap-2">
+                <Button
+                    variant="outline"
+                    size="sm"
+                    class="border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300"
+                    disabled={view.page <= 1}
+                    onclick={() => (page = view.page - 1)}
+                >
+                    {t('table.previous')}
+                </Button>
+                <span class="text-xs text-slate-500 dark:text-slate-400">
+                    {t('table.page', {
+                        page: view.page,
+                        pageCount: view.pageCount,
+                    })}
+                </span>
+                <Button
+                    variant="outline"
+                    size="sm"
+                    class="border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300"
+                    disabled={view.page >= view.pageCount}
+                    onclick={() => (page = view.page + 1)}
+                >
+                    {t('table.next')}
+                </Button>
+            </div>
         </div>
-    </div>
+    {/if}
 </section>

@@ -1,44 +1,226 @@
 <script module lang="ts">
-    import { dashboard } from '@/routes';
-
     export const layout = {
-        breadcrumbs: [
-            {
-                title: 'Dashboard',
-                href: dashboard(),
-            },
-        ],
+        titleKey: 'common.dashboard',
     };
 </script>
 
 <script lang="ts">
+    import { page } from '@inertiajs/svelte';
+    import CircleDot from '@lucide/svelte/icons/circle-dot';
+    import Clock from '@lucide/svelte/icons/clock';
+    import Folder from '@lucide/svelte/icons/folder';
+    import Users from '@lucide/svelte/icons/users';
+    import { onMount } from 'svelte';
     import AppHead from '@/components/AppHead.svelte';
-    import PlaceholderPattern from '@/components/PlaceholderPattern.svelte';
+    import ActivityChart from '@/components/nova/ActivityChart.svelte';
+    import DataTable from '@/components/nova/DataTable.svelte';
+    import Modal from '@/components/nova/Modal.svelte';
+    import StatCard from '@/components/nova/StatCard.svelte';
+    import StatusBadge from '@/components/nova/StatusBadge.svelte';
+    import { Button } from '@/components/ui/button';
+    import { formatDate, greetingKey } from '@/lib/format';
+    import { currentLocale, t } from '@/lib/i18n';
+    import {
+        activities,
+        metrics,
+        projects,
+        weeklyActivity,
+    } from '@/lib/sample-data';
+
+    const icons = {
+        projects: {
+            component: Folder,
+            tone: 'bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-400',
+        },
+        tasks: {
+            component: Clock,
+            tone: 'bg-sky-50 text-sky-600 dark:bg-sky-500/15 dark:text-sky-400',
+        },
+        members: {
+            component: Users,
+            tone: 'bg-amber-50 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400',
+        },
+        rate: {
+            component: CircleDot,
+            tone: 'bg-rose-50 text-rose-600 dark:bg-rose-500/15 dark:text-rose-400',
+        },
+    };
+
+    const firstName = $derived(page.props.auth.user.name.split(' ')[0]);
+    let newProjectOpen = $state(false);
+
+    // Set in the browser so the date and greeting use the visitor's clock.
+    let now = $state<Date | null>(null);
+    onMount(() => {
+        now = new Date();
+    });
+
+    const panel =
+        'rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6 dark:border-slate-800 dark:bg-slate-900';
 </script>
 
-<AppHead title="Dashboard" />
+<AppHead title={t('common.dashboard')} />
 
-<div class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
-    <div class="grid auto-rows-min gap-4 md:grid-cols-3">
-        <div
-            class="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border"
-        >
-            <PlaceholderPattern />
+<div class="mx-auto max-w-7xl px-4 py-8 sm:px-8">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+            <p class="min-h-5 text-sm text-slate-500">
+                {#if now}
+                    {formatDate(now, currentLocale(), {
+                        weekday: 'long',
+                        month: 'long',
+                        day: 'numeric',
+                        year: 'numeric',
+                    })}
+                {/if}
+            </p>
+            <h1 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
+                {now ? t(greetingKey(now.getHours())) : t('greeting.hello')},
+                {firstName} <span aria-hidden="true">✦</span>
+            </h1>
+            <p class="mt-2 text-sm text-slate-500">{t('dashboard.intro')}</p>
         </div>
-        <div
-            class="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border"
-        >
-            <PlaceholderPattern />
-        </div>
-        <div
-            class="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border"
-        >
-            <PlaceholderPattern />
-        </div>
+        <Button size="xl" class="h-11" onclick={() => (newProjectOpen = true)}>
+            <span aria-hidden="true">+</span>
+            {t('dashboard.newProject')}
+        </Button>
     </div>
-    <div
-        class="relative min-h-screen flex-1 rounded-xl border border-sidebar-border/70 md:min-h-min dark:border-sidebar-border"
+
+    <section
+        class="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
+        aria-label={t('dashboard.metrics')}
     >
-        <PlaceholderPattern />
+        {#each metrics as metric (metric.label)}
+            {@const Icon = icons[metric.icon].component}
+            <StatCard
+                label={t(metric.label)}
+                value={metric.value}
+                trend={metric.trend}
+                hint={t(metric.hint)}
+                tone={icons[metric.icon].tone}
+            >
+                {#snippet icon()}
+                    <Icon class="size-4" />
+                {/snippet}
+            </StatCard>
+        {/each}
+    </section>
+
+    <div class="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-[1.65fr_1fr]">
+        <section class={panel}>
+            <h2 class="font-semibold">{t('dashboard.activityTitle')}</h2>
+            <p class="mt-1 text-xs text-slate-500">
+                {t('dashboard.activityText')}
+            </p>
+            <ActivityChart values={weeklyActivity} />
+        </section>
+
+        <section class={panel}>
+            <h2 class="font-semibold">{t('dashboard.recentTitle')}</h2>
+            <p class="mt-1 text-xs text-slate-500">
+                {t('dashboard.recentText')}
+            </p>
+            <ul class="mt-6 space-y-5">
+                {#each activities as activity (activity.id)}
+                    <li class="flex gap-3">
+                        <span
+                            class="grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm {activity.tone}"
+                            aria-hidden="true"
+                        >
+                            {activity.icon}
+                        </span>
+                        <div class="min-w-0 flex-1">
+                            <p class="text-sm">
+                                <span class="font-semibold">
+                                    {activity.person}
+                                </span>
+                                {t(activity.action)}
+                            </p>
+                            <p class="mt-1 truncate text-xs text-slate-500">
+                                {activity.subject}
+                            </p>
+                            <p class="mt-1 text-[11px] text-slate-500">
+                                {t(activity.ago)}
+                            </p>
+                        </div>
+                    </li>
+                {/each}
+            </ul>
+        </section>
     </div>
+
+    <div class="mt-6">
+        <DataTable
+            title={t('dashboard.projectsTitle')}
+            description={t('dashboard.projectsText')}
+            rows={projects}
+            rowKey={(project) => project.id}
+            paginated={false}
+            columns={[
+                { key: 'name', label: t('table.project') },
+                { key: 'status', label: t('table.status') },
+                { key: 'progress', label: t('table.progress') },
+                { key: 'due', label: t('table.due') },
+                { key: 'team', label: t('table.team') },
+            ]}
+        >
+            {#snippet cell(project, key)}
+                {#if key === 'name'}
+                    <p class="font-semibold">{project.name}</p>
+                    <p class="mt-1 text-xs text-slate-500">
+                        {project.category}
+                    </p>
+                {:else if key === 'status'}
+                    <StatusBadge status={project.status} />
+                {:else if key === 'progress'}
+                    <div class="flex items-center gap-3">
+                        <progress
+                            class="h-1.5 w-24 overflow-hidden rounded-full [&::-moz-progress-bar]:bg-brand-500 [&::-webkit-progress-bar]:bg-slate-100 dark:[&::-webkit-progress-bar]:bg-slate-800 [&::-webkit-progress-value]:bg-brand-500"
+                            max="100"
+                            value={project.progress}
+                            aria-label={project.name}
+                        ></progress>
+                        <span class="text-xs text-slate-500">
+                            {project.progress}%
+                        </span>
+                    </div>
+                {:else if key === 'due'}
+                    <span class="text-xs text-slate-500">
+                        {formatDate(new Date(project.due), currentLocale(), {
+                            month: 'short',
+                            day: '2-digit',
+                            year: 'numeric',
+                            timeZone: 'UTC',
+                        })}
+                    </span>
+                {:else}
+                    <div class="flex -space-x-2">
+                        {#each project.team as member (member)}
+                            <span
+                                class="grid h-7 w-7 place-items-center rounded-full border-2 border-white bg-brand-100 text-[9px] font-bold text-brand-700 dark:border-slate-900 dark:bg-brand-900 dark:text-brand-200"
+                            >
+                                {member}
+                            </span>
+                        {/each}
+                    </div>
+                {/if}
+            {/snippet}
+        </DataTable>
+    </div>
+
+    <footer class="py-8 text-center text-xs text-slate-500">
+        © {new Date().getFullYear()} Nova. {t('landing.rights')}
+    </footer>
 </div>
+
+<Modal
+    bind:open={newProjectOpen}
+    title={t('dashboard.newProject')}
+    description={t('common.notBuilt')}
+>
+    {#snippet footer()}
+        <Button onclick={() => (newProjectOpen = false)}>
+            {t('common.close')}
+        </Button>
+    {/snippet}
+</Modal>
