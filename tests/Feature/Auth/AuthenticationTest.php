@@ -4,8 +4,8 @@ namespace Tests\Feature\Auth;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
-use Laravel\Fortify\Features;
 use Tests\TestCase;
 
 class AuthenticationTest extends TestCase
@@ -30,27 +30,6 @@ class AuthenticationTest extends TestCase
 
         $this->assertAuthenticated();
         $response->assertRedirect(route('dashboard', absolute: false));
-    }
-
-    public function test_users_with_two_factor_enabled_are_redirected_to_two_factor_challenge()
-    {
-        $this->skipUnlessFortifyHas(Features::twoFactorAuthentication());
-
-        Features::twoFactorAuthentication([
-            'confirm' => true,
-            'confirmPassword' => true,
-        ]);
-
-        $user = User::factory()->withTwoFactor()->create();
-
-        $response = $this->post(route('login'), [
-            'email' => $user->email,
-            'password' => 'password',
-        ]);
-
-        $response->assertRedirect(route('two-factor.login'));
-        $response->assertSessionHas('login.id', $user->id);
-        $this->assertGuest();
     }
 
     public function test_users_can_not_authenticate_with_invalid_password()
@@ -88,5 +67,62 @@ class AuthenticationTest extends TestCase
         ]);
 
         $response->assertTooManyRequests();
+    }
+
+    public function test_users_return_to_the_page_they_wanted()
+    {
+        $user = User::factory()->create();
+
+        $this->get(route('profile.edit'))->assertRedirect(route('login'));
+
+        $this->post(route('login.store'), [
+            'email' => $user->email,
+            'password' => 'password',
+        ])->assertRedirect(route('profile.edit'));
+    }
+
+    public function test_remember_me_keeps_the_user_signed_in()
+    {
+        $user = User::factory()->create();
+
+        $this->post(route('login.store'), [
+            'email' => $user->email,
+            'password' => 'password',
+            'remember' => 'on',
+        ])->assertCookie(Auth::guard()->getRecallerName());
+    }
+
+    public function test_a_wrong_password_and_an_unknown_email_give_the_same_error()
+    {
+        $user = User::factory()->create();
+
+        foreach ([$user->email, 'nobody@example.com'] as $email) {
+            $this->post(route('login.store'), [
+                'email' => $email,
+                'password' => 'wrong-password',
+            ])->assertSessionHasErrors(['email' => __('auth.failed')]);
+        }
+    }
+
+    public function test_the_rate_limit_is_shown_on_the_form_for_inertia_requests()
+    {
+        $user = User::factory()->create();
+
+        RateLimiter::increment(md5('login'.implode('|', [$user->email, '127.0.0.1'])), amount: 5);
+
+        $this->from(route('login'))
+            ->withHeader('X-Inertia', 'true')
+            ->post(route('login.store'), ['email' => $user->email, 'password' => 'password'])
+            ->assertRedirect(route('login'))
+            ->assertSessionHasErrors('email');
+
+        $this->assertGuest();
+    }
+
+    public function test_disabled_features_have_no_routes()
+    {
+        $this->get('/register')->assertNotFound();
+        $this->get('/two-factor-challenge')->assertNotFound();
+        $this->get('/passkeys/login/options')->assertNotFound();
     }
 }

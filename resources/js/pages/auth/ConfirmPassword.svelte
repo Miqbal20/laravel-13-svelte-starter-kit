@@ -1,8 +1,7 @@
 <script module lang="ts">
     export const layout = {
-        title: 'Confirm password',
-        description:
-            'This is a secure area of the application. Please confirm your password before continuing.',
+        titleKey: 'auth.confirmTitle',
+        descriptionKey: 'auth.confirmText',
     };
 </script>
 
@@ -14,52 +13,38 @@
     import { Button } from '@/components/ui/button';
     import { Label } from '@/components/ui/label';
     import { Spinner } from '@/components/ui/spinner';
+    import { t } from '@/lib/i18n';
     import { store } from '@/routes/password/confirm';
-    import {
-        index as confirmOptions,
-        store as confirmStore,
-    } from '@/actions/Laravel/Passkeys/Http/Controllers/PasskeyConfirmationController';
-    import PasskeyVerify from '@/components/PasskeyVerify.svelte';
+
+    const field =
+        'h-12 rounded-xl border-slate-200 bg-white px-4 dark:border-slate-800 dark:bg-slate-900';
 </script>
 
-<AppHead title="Confirm password" />
+<AppHead title={t('auth.confirmTitle')} />
 
-<PasskeyVerify
-    routes={{
-        options: confirmOptions(),
-        submit: confirmStore(),
-    }}
-    label="Confirm with passkey"
-    loadingLabel="Confirming..."
-    separator="Or confirm with password"
-/>
-
-<Form {...store.form()} resetOnSuccess>
+<Form {...store.form()} resetOnSuccess class="space-y-5">
     {#snippet children({ errors, processing })}
-        <div class="space-y-6">
-            <div class="grid gap-2">
-                <Label for="password">Password</Label>
-                <PasswordInput
-                    id="password"
-                    name="password"
-                    class="mt-1 block w-full"
-                    required
-                    autocomplete="current-password"
-                />
-                <InputError message={errors.password} />
-            </div>
-
-            <div class="flex items-center">
-                <Button
-                    type="submit"
-                    class="w-full"
-                    disabled={processing}
-                    data-test="confirm-password-button"
-                >
-                    {#if processing}<Spinner />{/if}
-                    Confirm password
-                </Button>
-            </div>
+        <div class="grid gap-2">
+            <Label for="password">{t('auth.password')}</Label>
+            <PasswordInput
+                id="password"
+                name="password"
+                required
+                autocomplete="current-password"
+                class={field}
+            />
+            <InputError message={errors.password} />
         </div>
+
+        <Button
+            type="submit"
+            size="xl"
+            class="w-full"
+            disabled={processing}
+            data-test="confirm-password-button"
+        >
+            {#if processing}<Spinner />{/if}
+            {t('auth.confirmTitle')}
+        </Button>
     {/snippet}
 </Form>
