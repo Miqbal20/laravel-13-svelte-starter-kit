@@ -48,13 +48,13 @@ Every later screen includes both toggles and takes its text from `resources/js/l
 
 **Exit:** all login requirements verified, including the error and rate-limit cases.
 
-## Phase 5: Dashboard and Logout (D-1 to D-7)
+## Phase 5: Dashboard and Logout (D-1 to D-8) — done
 
-- [ ] Build the sidebar and header from the mockup
-- [ ] Replace the placeholders in `resources/js/pages/Dashboard.svelte`
-- [ ] Put the sample data in one module
-- [ ] Add the profile menu with email and "Log out"
-- [ ] Tests: guest is redirected, unverified user is blocked, logout ends the session
+- [x] Build the sidebar and header from the mockup
+- [x] Replace the placeholders in `resources/js/pages/Dashboard.svelte`
+- [x] Put the sample data in one module
+- [x] Add the profile menu with email and "Log out"
+- [x] Tests: guest is redirected, unverified user is blocked, logout ends the session
 
 **Exit:** matches the mockup; the flow landing → login → dashboard → logout works end to end.
 

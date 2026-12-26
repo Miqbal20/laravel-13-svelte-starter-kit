@@ -24,4 +24,21 @@ class DashboardTest extends TestCase
         $response = $this->get(route('dashboard'));
         $response->assertOk();
     }
+
+    public function test_unverified_users_can_not_open_the_dashboard()
+    {
+        $this->actingAs(User::factory()->unverified()->create())
+            ->get(route('dashboard'))
+            ->assertRedirect(route('verification.notice'));
+    }
+
+    public function test_logging_out_ends_the_session()
+    {
+        $this->actingAs(User::factory()->create())
+            ->post(route('logout'))
+            ->assertRedirect(route('home'));
+
+        $this->assertGuest();
+        $this->get(route('dashboard'))->assertRedirect(route('login'));
+    }
 }

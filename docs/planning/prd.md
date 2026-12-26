@@ -85,12 +85,18 @@ Accounts are created by a seeder or by hand, because registration is disabled.
 
 ### Dashboard (`/dashboard`)
 
-| ID  | Priority | Requirement                                                                                        |
-| --- | -------- | -------------------------------------------------------------------------------------------------- |
-| D-1 | Must     | Only signed-in users with a verified email can open it                                             |
-| D-2 | Must     | Follows the mockup: sidebar, header, four metrics, activity chart, recent activity, projects table |
-| D-3 | Must     | Greeting and header show the signed-in user's name; the greeting follows the time of day           |
-| D-4 | Must     | ### Shared components                                                                              |
+| ID  | Priority | Requirement                                                                                             |
+| --- | -------- | ------------------------------------------------------------------------------------------------------- |
+| D-1 | Must     | Only signed-in users with a verified email can open it                                                  |
+| D-2 | Must     | Follows the mockup: sidebar, header, four metrics, activity chart, recent activity, projects table      |
+| D-3 | Must     | Greeting and header show the signed-in user's name; the greeting follows the time of day                |
+| D-4 | Must     | The profile menu shows the user's email and a "Log out" action that ends the session and returns to `/` |
+| D-5 | Must     | Metrics, chart, activity and projects use static sample data kept in one place in the frontend          |
+| D-6 | Should   | On small screens the sidebar opens from a menu button                                                   |
+| D-7 | Could    | Controls without a feature (search, notifications, "New project", Reports) are visual only              |
+| D-8 | Must     | The sidebar lists only Dashboard, Reports and Settings                                                  |
+
+### Shared components
 
 | ID  | Priority | Requirement                                                                             |
 | --- | -------- | --------------------------------------------------------------------------------------- |
@@ -127,12 +133,6 @@ Accounts are created by a seeder or by hand, because registration is disabled.
 | S-2 | Must     | A user can update their name and email                            |
 | S-3 | Must     | A user can change their password after confirming the current one |
 | S-4 | Must     | Only fields that are really saved are shown                       |
-
-The profile menu shows the user's email and a "Log out" action that ends the session and returns to `/` |
-| D-5 | Must | Metrics, chart, activity and projects use static sample data kept in one place in the frontend |
-| D-6 | Should | On small screens the sidebar opens from a menu button |
-| D-7 | Could | Controls without a feature (search, notifications, "New project", Reports) are visual only |
-| D-8 | Must | The sidebar lists only Dashboard, Reports and Settings |
 
 The profile menu and logout are not drawn in the mockup, which shows a placeholder there.
 

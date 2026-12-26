@@ -11,9 +11,19 @@
 </script>
 
 <script lang="ts">
+    import { t } from '@/lib/i18n';
+    import type { MessageKey } from '@/lib/i18n';
+
+    const labels: Record<Status, MessageKey> = {
+        'On track': 'status.onTrack',
+        'In progress': 'status.inProgress',
+        Planning: 'status.planning',
+        Completed: 'status.completed',
+    };
+
     let { status }: { status: Status } = $props();
 </script>
 
 <span class="rounded-full px-2.5 py-1 text-xs font-medium {tones[status]}">
-    {status}
+    {t(labels[status])}
 </span>
