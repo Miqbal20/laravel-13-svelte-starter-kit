@@ -8,8 +8,9 @@
         | 'ghost'
         | 'destructive'
         | 'outline'
-        | 'link';
-    type Size = 'default' | 'sm' | 'lg' | 'icon';
+        | 'link'
+        | 'white';
+    type Size = 'default' | 'sm' | 'lg' | 'xl' | 'icon';
     type AsChildProps = {
         class?: string;
         onClick?: (event: MouseEvent) => void;
@@ -28,12 +29,14 @@
             'bg-destructive text-white shadow hover:bg-destructive/90 dark:bg-destructive/60',
         outline: 'border border-input bg-background hover:bg-accent hover:text-accent-foreground',
         link: 'text-primary underline-offset-4 hover:underline',
+        white: 'bg-white text-slate-900 hover:bg-brand-50',
     };
 
     const sizes: Record<Size, string> = {
         default: 'h-9 px-4 py-2',
         sm: 'h-8 rounded-md px-3 text-xs',
         lg: 'h-10 rounded-md px-8',
+        xl: 'h-12 rounded-xl px-6 font-semibold',
         icon: 'h-9 w-9',
     };
 
