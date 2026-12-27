@@ -75,6 +75,13 @@ Every later screen includes both toggles and takes its text from `resources/js/l
 
 **Exit:** name, email and password changes are saved.
 
+## Phase 7a: Project Management (P-5, P-6, D-9) — done
+
+- [x] Store projects per user, with create, view, edit and delete dialogs
+- [x] Ask for the password confirmation in a dialog
+- [x] Let the sidebar collapse to icons on large screens
+- [x] Add General settings for title, meta tags and logo (S-7)
+
 ## Phase 8: Release Readiness
 
 - [ ] Manual check on desktop and mobile widths

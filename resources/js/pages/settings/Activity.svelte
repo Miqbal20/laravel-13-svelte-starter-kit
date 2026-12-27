@@ -5,12 +5,13 @@
 </script>
 
 <script lang="ts">
-    import { Form, Link, router } from '@inertiajs/svelte';
+    import { Link, router, useForm } from '@inertiajs/svelte';
     import AppHead from '@/components/AppHead.svelte';
     import InputError from '@/components/InputError.svelte';
     import FormSection from '@/components/nova/FormSection.svelte';
     import { Button } from '@/components/ui/button';
     import { Input } from '@/components/ui/input';
+    import { withConfirmedPassword } from '@/lib/confirm-password.svelte';
     import { deviceName, formatDate } from '@/lib/format';
     import { currentLocale, t } from '@/lib/i18n';
     import type { MessageKey } from '@/lib/i18n';
@@ -48,7 +49,11 @@
         login_blocked: 'activityLog.loginBlocked',
         ip_blocked: 'activityLog.ipBlocked',
         ip_unblocked: 'activityLog.ipUnblocked',
+        site_updated: 'activityLog.siteUpdated',
     } satisfies Record<string, MessageKey>;
+
+    const pageLink =
+        'rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none dark:border-slate-800 dark:hover:bg-slate-800';
 
     const warnings = ['login_failed', 'login_blocked'];
 
@@ -58,13 +63,31 @@
         !blockedIps.some((blocked) => blocked.ip_address === ip);
 
     const block = (ip: string) =>
-        router.post(store().url, { ip_address: ip }, { preserveScroll: true });
+        withConfirmedPassword(() =>
+            router.post(
+                store().url,
+                { ip_address: ip },
+                { preserveScroll: true },
+            ),
+        );
 
     const unblock = (id: number) =>
-        router.delete(destroy(id).url, { preserveScroll: true });
+        withConfirmedPassword(() =>
+            router.delete(destroy(id).url, { preserveScroll: true }),
+        );
 
-    const pageLink =
-        'rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none dark:border-slate-800 dark:hover:bg-slate-800';
+    const form = useForm({ ip_address: '' });
+
+    const submit = (event: SubmitEvent) => {
+        event.preventDefault();
+
+        void withConfirmedPassword(() =>
+            form.post(store().url, {
+                preserveScroll: true,
+                onSuccess: () => form.reset(),
+            }),
+        );
+    };
 </script>
 
 <AppHead title={t('activityLog.title')} />
@@ -147,30 +170,24 @@
     title={t('blockedIp.title')}
     description={t('blockedIp.description')}
 >
-    <Form
-        {...store.form()}
-        class="space-y-2"
-        options={{ preserveScroll: true }}
-        resetOnSuccess
-    >
-        {#snippet children({ errors, processing })}
-            <div class="flex gap-2">
-                <Input
-                    name="ip_address"
-                    required
-                    aria-label={t('blockedIp.address')}
-                    placeholder="203.0.113.10"
-                />
-                <Button type="submit" disabled={processing}>
-                    {t('blockedIp.block')}
-                </Button>
-            </div>
-            <InputError message={errors.ip_address} />
-            <p class="text-xs text-muted-foreground">
-                {t('blockedIp.current', { ip: currentIp })}
-            </p>
-        {/snippet}
-    </Form>
+    <form onsubmit={submit} class="space-y-2">
+        <div class="flex gap-2">
+            <Input
+                name="ip_address"
+                required
+                aria-label={t('blockedIp.address')}
+                placeholder="203.0.113.10"
+                bind:value={form.ip_address}
+            />
+            <Button type="submit" disabled={form.processing}>
+                {t('blockedIp.block')}
+            </Button>
+        </div>
+        <InputError message={form.errors.ip_address} />
+        <p class="text-xs text-muted-foreground">
+            {t('blockedIp.current', { ip: currentIp })}
+        </p>
+    </form>
 
     {#if blockedIps.length === 0}
         <p class="text-sm text-muted-foreground">{t('blockedIp.empty')}</p>

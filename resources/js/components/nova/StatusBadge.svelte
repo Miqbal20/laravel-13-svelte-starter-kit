@@ -1,6 +1,6 @@
 <script module lang="ts">
     import type { MessageKey } from '@/lib/i18n';
-    import type { ProjectStatus } from '@/lib/sample-data';
+    import type { ProjectStatus } from '@/types/project';
 
     export const statusLabels: Record<ProjectStatus, MessageKey> = {
         'On track': 'status.onTrack',

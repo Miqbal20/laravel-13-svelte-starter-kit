@@ -160,3 +160,38 @@
         scroll-behavior: smooth;
     }
 }
+
+/* PasswordInput has its own Show/Hide button. */
+input[type='password']::-ms-reveal {
+    display: none;
+}
+
+/* A table row that was just added. */
+@keyframes row-highlight {
+    0%,
+    40% {
+        background-color: color-mix(
+            in oklab,
+            var(--color-brand-500) 28%,
+            transparent
+        );
+    }
+    100% {
+        background-color: transparent;
+    }
+}
+
+.row-highlight {
+    animation: row-highlight 2.5s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .row-highlight {
+        animation: none;
+        background-color: color-mix(
+            in oklab,
+            var(--color-brand-500) 15%,
+            transparent
+        );
+    }
+}

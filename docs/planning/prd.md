@@ -31,14 +31,13 @@ The repository holds the official Svelte starter kit as generated: a default wel
 
 ## 4. Non-Goals
 
-- Real projects, tasks, team, report or activity data, and any new table for them
+- Real tasks, team or report data
 - Roles, permissions, teams or multi-tenancy
 - Public registration, two-factor authentication and passkeys (disabled)
 - Demo account login and the "View demo dashboard" link
 - Social login
 - Translating the auth and settings screens in this step (they are translated when they are rebuilt)
 - Translating server messages into Indonesian (validation and auth errors stay English)
-- Creating, editing or viewing the details of a project
 - Workspace settings, notification preferences, profile photo and display name
 
 ## 5. Users
@@ -91,10 +90,11 @@ Accounts are created by a seeder or by hand, because registration is disabled.
 | D-2 | Must     | Follows the mockup: sidebar, header, four metrics, activity chart, recent activity, projects table      |
 | D-3 | Must     | Greeting and header show the signed-in user's name; the greeting follows the time of day                |
 | D-4 | Must     | The profile menu shows the user's email and a "Log out" action that ends the session and returns to `/` |
-| D-5 | Must     | Metrics, chart, activity and projects use static sample data kept in one place in the frontend          |
+| D-5 | Must     | Metrics, chart and activity use static sample data; the projects table and project total are real       |
 | D-6 | Should   | On small screens the sidebar opens from a menu button                                                   |
 | D-7 | Could    | Controls without a feature (search, notifications, "New project") are visual only                       |
 | D-8 | Must     | The sidebar lists only Dashboard, Projects and Settings                                                 |
+| D-9 | Should   | On large screens the sidebar can collapse to icons, and the choice is remembered                        |
 
 ### Shared components
 
@@ -117,24 +117,27 @@ Accounts are created by a seeder or by hand, because registration is disabled.
 
 ### Projects (`/projects`)
 
-| ID  | Priority | Requirement                                                                      |
-| --- | -------- | -------------------------------------------------------------------------------- |
-| P-1 | Must     | Only signed-in users with a verified email can open it                           |
-| P-2 | Must     | Follows the mockup: three summary cards and the projects table                   |
-| P-3 | Must     | Search and status filter work on the sample data, with an empty state            |
-| P-4 | Should   | The table paginates                                                              |
-| P-5 | Could    | "New project" and "View details" open a modal that says the feature is not built |
+| ID  | Priority | Requirement                                                                          |
+| --- | -------- | ------------------------------------------------------------------------------------ |
+| P-1 | Must     | Only signed-in users with a verified email can open it                               |
+| P-2 | Must     | Follows the mockup: three summary cards and the projects table                       |
+| P-3 | Must     | Search and status filter work on the user's projects, with an empty state            |
+| P-4 | Should   | The table paginates                                                                  |
+| P-5 | Must     | A user can create, view, edit and delete their own projects in dialogs               |
+| P-6 | Must     | A user cannot see or change another user's projects                                  |
+| P-7 | Should   | Projects are listed newest first, and a new one is shown on page one and highlighted |
 
 ### Settings (`/settings`)
 
-| ID  | Priority | Requirement                                                       |
-| --- | -------- | ----------------------------------------------------------------- |
-| S-1 | Must     | Profile and password settings follow the mockup's layout          |
-| S-2 | Must     | A user can update their name and email                            |
-| S-3 | Must     | A user can change their password after confirming the current one |
-| S-4 | Must     | Only fields that are really saved are shown                       |
-| S-5 | Must     | A user can see the recent sign-ins and changes on their account   |
-| S-6 | Must     | A user can block an IP address from their own account and undo it |
+| ID  | Priority | Requirement                                                                  |
+| --- | -------- | ---------------------------------------------------------------------------- |
+| S-1 | Must     | Profile and password settings follow the mockup's layout                     |
+| S-2 | Must     | A user can update their name and email                                       |
+| S-3 | Must     | A user can change their password after confirming the current one            |
+| S-4 | Must     | Only fields that are really saved are shown                                  |
+| S-5 | Must     | A user can see the recent sign-ins and changes on their account              |
+| S-6 | Must     | A user can block an IP address from their own account and undo it            |
+| S-7 | Must     | A General page sets the site title, meta description, meta keywords and logo |
 
 The profile menu and logout are not drawn in the mockup, which shows a placeholder there.
 
@@ -167,20 +170,21 @@ flowchart LR
 
 ## 11. Decisions
 
-| Topic               | Decision                                             |
-| ------------------- | ---------------------------------------------------- |
-| Name and language   | Nova, English                                        |
-| Dashboard content   | Match the mockup, with static sample data            |
-| Registration        | Disabled                                             |
-| Extra auth features | Keep password reset; disable two-factor and passkeys |
-| Demo account        | Removed from landing and login                       |
-| Projects page       | Static sample data, like the dashboard               |
-| Settings page       | New layout, limited to name, email and password      |
-| Data table          | Own component, without a table library               |
-| Dark mode           | Supported, with a toggle (replaces "light only")     |
-| Languages           | English and Indonesian, without an i18n library      |
-| Sidebar menu        | Dashboard, Projects and Settings only                |
-| Projects access     | From the sidebar and the dashboard links             |
+| Topic                 | Decision                                             |
+| --------------------- | ---------------------------------------------------- |
+| Name and language     | Nova, English                                        |
+| Dashboard content     | Match the mockup, with static sample data            |
+| Registration          | Disabled                                             |
+| Extra auth features   | Keep password reset; disable two-factor and passkeys |
+| Demo account          | Removed from landing and login                       |
+| Projects page         | Stored per user, managed in dialogs                  |
+| Settings page         | New layout, limited to name, email and password      |
+| Data table            | Own component, without a table library               |
+| Dark mode             | Supported, with a toggle (replaces "light only")     |
+| Languages             | English and Indonesian, without an i18n library      |
+| Sidebar menu          | Dashboard, Projects and Settings only                |
+| Projects access       | From the sidebar and the dashboard links             |
+| Password confirmation | Asked in a dialog                                    |
 
 ## 12. Open Questions
 

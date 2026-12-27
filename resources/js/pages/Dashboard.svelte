@@ -24,9 +24,10 @@
     import {
         activities,
         metrics,
-        projects,
         weeklyActivity,
     } from '@/lib/sample-data';
+    import type { Project } from '@/types/project';
+    import { initials } from '@/lib/format';
     import { toUrl } from '@/lib/utils';
     import { projects as projectsPage } from '@/routes';
 
@@ -49,6 +50,11 @@
         },
     };
 
+    let {
+        totalProjects,
+        activeProjects,
+    }: { totalProjects: number; activeProjects: Project[] } = $props();
+
     const firstName = $derived(page.props.auth.user.name.split(' ')[0]);
     let newProjectOpen = $state(false);
 
@@ -57,10 +63,6 @@
     onMount(() => {
         now = new Date();
     });
-
-    const activeProjects = projects
-        .filter((project) => project.status !== 'Completed')
-        .slice(0, 3);
 
     const moreLink =
         'rounded text-xs font-semibold text-brand-600 hover:text-brand-700 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none dark:text-brand-400';
@@ -103,9 +105,13 @@
             {@const Icon = icons[metric.icon].component}
             <StatCard
                 label={t(metric.label)}
-                value={metric.value}
-                trend={metric.trend}
-                hint={t(metric.hint)}
+                value={metric.icon === 'projects'
+                    ? totalProjects
+                    : metric.value}
+                trend={metric.icon === 'projects' ? undefined : metric.trend}
+                hint={metric.icon === 'projects'
+                    ? t('projects.totalHint')
+                    : t(metric.hint)}
                 tone={icons[metric.icon].tone}
             >
                 {#snippet icon()}
@@ -175,7 +181,7 @@
                 { key: 'status', label: t('table.status') },
                 { key: 'progress', label: t('table.progress') },
                 { key: 'due', label: t('table.due') },
-                { key: 'team', label: t('table.team') },
+                { key: 'owner', label: t('table.owner') },
             ]}
         >
             {#snippet actions()}
@@ -198,22 +204,19 @@
                         {formatDueDate(project.due, currentLocale())}
                     </span>
                 {:else}
-                    <div class="flex -space-x-2">
-                        {#each project.team as member (member)}
-                            <span
-                                class="grid h-7 w-7 place-items-center rounded-full border-2 border-white bg-brand-100 text-[9px] font-bold text-brand-700 dark:border-slate-900 dark:bg-brand-900 dark:text-brand-200"
-                            >
-                                {member}
-                            </span>
-                        {/each}
-                    </div>
+                    <span
+                        class="grid h-7 w-7 place-items-center rounded-full bg-brand-100 text-[9px] font-bold text-brand-700 dark:bg-brand-900 dark:text-brand-200"
+                        title={project.owner}
+                    >
+                        {initials(project.owner)}
+                    </span>
                 {/if}
             {/snippet}
         </DataTable>
     </div>
 
     <footer class="py-8 text-center text-xs text-slate-500">
-        © {new Date().getFullYear()} Nova. {t('landing.rights')}
+        © {new Date().getFullYear()} {page.props.site.title}. {t('landing.rights')}
     </footer>
 </div>
 

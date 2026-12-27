@@ -28,3 +28,20 @@ export function paginate<T>(rows: T[], page: number, pageSize: number) {
         to: Math.min(start + pageSize, rows.length),
     };
 }
+
+/** Page numbers to show: both ends and the neighbours, with null for a gap. */
+export function pageList(current: number, pageCount: number) {
+    const pages: (number | null)[] = [];
+
+    for (let page = 1; page <= pageCount; page++) {
+        const near = Math.abs(page - current) <= 1;
+
+        if (page === 1 || page === pageCount || near) {
+            pages.push(page);
+        } else if (pages.at(-1) !== null) {
+            pages.push(null);
+        }
+    }
+
+    return pages;
+}
