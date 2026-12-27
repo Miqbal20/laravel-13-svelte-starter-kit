@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vite-plus/test';
-import { filterRows, paginate } from './table';
+import { filterRows, pageList, paginate } from './table';
 
 const rows = [
     { name: 'Website redesign', status: 'On track' },
@@ -47,5 +47,17 @@ describe('paginate', () => {
             from: 0,
             to: 0,
         });
+    });
+});
+
+describe('pageList', () => {
+    it('lists every page when there are few', () => {
+        expect(pageList(1, 1)).toEqual([1]);
+        expect(pageList(2, 3)).toEqual([1, 2, 3]);
+    });
+
+    it('marks skipped pages with a gap', () => {
+        expect(pageList(1, 9)).toEqual([1, 2, null, 9]);
+        expect(pageList(5, 9)).toEqual([1, null, 4, 5, 6, null, 9]);
     });
 });

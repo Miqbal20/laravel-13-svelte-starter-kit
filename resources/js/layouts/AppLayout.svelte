@@ -1,9 +1,13 @@
 <script lang="ts">
     import Bell from '@lucide/svelte/icons/bell';
     import Menu from '@lucide/svelte/icons/menu';
+    import PanelLeftClose from '@lucide/svelte/icons/panel-left-close';
+    import PanelLeftOpen from '@lucide/svelte/icons/panel-left-open';
     import Search from '@lucide/svelte/icons/search';
     import { Dialog } from 'bits-ui';
     import type { Snippet } from 'svelte';
+    import { page } from '@inertiajs/svelte';
+    import ConfirmPasswordModal from '@/components/nova/ConfirmPasswordModal.svelte';
     import LanguageToggle from '@/components/nova/LanguageToggle.svelte';
     import ProfileMenu from '@/components/nova/ProfileMenu.svelte';
     import SidebarNav from '@/components/nova/SidebarNav.svelte';
@@ -26,25 +30,55 @@
 
     let menuOpen = $state(false);
 
+    // Desktop only. The cookie lets the server render the same state next time.
+    let sidebarOpen = $state(page.props.sidebarOpen);
+
+    const toggleSidebar = () => {
+        sidebarOpen = !sidebarOpen;
+        document.cookie = `sidebar_state=${sidebarOpen}; path=/; max-age=31536000; SameSite=Lax`;
+    };
+
     const title = $derived(
         titleKey ? t(titleKey) : (breadcrumbs.at(-1)?.title ?? ''),
     );
     const panel =
-        'flex w-64 flex-col overflow-y-auto border-r border-slate-200 bg-white text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100';
+        'flex flex-col overflow-y-auto border-r border-slate-200 bg-white text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100';
 </script>
 
 <div
     class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100"
 >
-    <aside class="{panel} fixed inset-y-0 left-0 z-40 hidden lg:flex">
-        <SidebarNav />
+    <aside
+        id="app-sidebar"
+        class="{panel} fixed inset-y-0 left-0 z-40 hidden lg:flex {sidebarOpen
+            ? 'w-64'
+            : 'w-20'}"
+    >
+        <SidebarNav collapsed={!sidebarOpen} />
     </aside>
 
-    <div class="min-w-0 lg:pl-64">
+    <div class="min-w-0 {sidebarOpen ? 'lg:pl-64' : 'lg:pl-20'}">
         <header
             class="sticky top-0 z-30 flex h-20 items-center justify-between gap-2 border-b border-slate-200 bg-white/90 px-4 backdrop-blur sm:px-8 dark:border-slate-800 dark:bg-slate-900/90"
         >
             <div class="flex items-center gap-3">
+                <Button
+                    variant="ghost"
+                    size="icon"
+                    class="hidden text-slate-600 lg:inline-flex dark:text-slate-300"
+                    aria-label={sidebarOpen
+                        ? t('sidebar.collapse')
+                        : t('sidebar.expand')}
+                    title={sidebarOpen ? t('sidebar.collapse') : t('sidebar.expand')}
+                    aria-expanded={sidebarOpen}
+                    onclick={toggleSidebar}
+                >
+                    {#if sidebarOpen}
+                        <PanelLeftClose class="size-4" />
+                    {:else}
+                        <PanelLeftOpen class="size-4" />
+                    {/if}
+                </Button>
                 <Dialog.Root bind:open={menuOpen}>
                     <Dialog.Trigger
                         class="grid h-10 w-10 place-items-center rounded-lg border border-slate-200 text-slate-600 focus-visible:ring-4 focus-visible:ring-brand-300 focus-visible:outline-hidden lg:hidden dark:border-slate-800 dark:text-slate-300"
@@ -56,7 +90,7 @@
                         <Dialog.Overlay
                             class="fixed inset-0 z-40 bg-slate-950/40"
                         />
-                        <Dialog.Content class="{panel} fixed inset-y-0 left-0 z-50">
+                        <Dialog.Content class="{panel} fixed inset-y-0 left-0 z-50 w-64">
                             <Dialog.Title class="sr-only">
                                 {t('nav.main')}
                             </Dialog.Title>
@@ -67,7 +101,7 @@
                     </Dialog.Portal>
                 </Dialog.Root>
                 <span class="font-bold lg:hidden">
-                    nova<span class="text-brand-600">.</span>
+                    {page.props.site.title}
                 </span>
                 <div class="hidden lg:block">
                     <p class="text-sm font-semibold">{title}</p>
@@ -107,5 +141,6 @@
             {@render children?.()}
         </main>
     </div>
+    <ConfirmPasswordModal />
     <Toaster />
 </div>

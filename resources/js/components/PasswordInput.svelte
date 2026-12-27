@@ -3,7 +3,11 @@
     import { t } from '@/lib/i18n';
     import { cn } from '@/lib/utils';
 
-    let { class: className = '', ...rest } = $props();
+    let {
+        class: className = '',
+        value = $bindable(),
+        ...rest
+    } = $props();
 
     let showPassword = $state(false);
 </script>
@@ -12,6 +16,7 @@
     <Input
         type={showPassword ? 'text' : 'password'}
         class={cn('pr-16', className)}
+        bind:value
         {...rest}
     />
     <button

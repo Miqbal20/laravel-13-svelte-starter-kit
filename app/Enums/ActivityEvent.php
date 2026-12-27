@@ -13,4 +13,5 @@ enum ActivityEvent: string
     case LoginBlocked = 'login_blocked';
     case IpBlocked = 'ip_blocked';
     case IpUnblocked = 'ip_unblocked';
+    case SiteUpdated = 'site_updated';
 }

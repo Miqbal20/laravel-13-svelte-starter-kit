@@ -256,7 +256,7 @@
         <div
             class="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-7 text-sm text-slate-500 dark:text-slate-400 sm:flex-row sm:items-center sm:justify-between lg:px-8"
         >
-            <span>© {year} Nova. {t('landing.rights')}</span>
+            <span>© {year} {page.props.site.title}. {t('landing.rights')}</span>
             <div class="flex gap-5">
                 <a
                     href="#features"

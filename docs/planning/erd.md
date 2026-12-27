@@ -6,6 +6,7 @@ Source of truth: `database/migrations`. The activity log and IP blocking added `
 
 ```mermaid
 erDiagram
+    users ||--o{ projects : "owns"
     users ||--o{ activity_logs : "has"
     users ||--o{ blocked_ips : "blocks"
     users ||--o{ sessions : "has"
@@ -22,6 +23,29 @@ erDiagram
         text two_factor_recovery_codes "nullable"
         timestamp two_factor_confirmed_at "nullable"
         string remember_token "nullable"
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+
+    projects {
+        bigint id PK
+        bigint user_id FK "cascade on delete"
+        string name
+        string category
+        string status
+        tinyint progress "0 to 100"
+        date due_date
+        string owner
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+
+    site_settings {
+        bigint id PK
+        string title
+        string meta_description "nullable"
+        string meta_keywords "nullable"
+        string logo_path "nullable"
         timestamp created_at "nullable"
         timestamp updated_at "nullable"
     }
@@ -74,6 +98,7 @@ erDiagram
 | Relationship                      | Type               | Enforced by                                              |
 | --------------------------------- | ------------------ | -------------------------------------------------------- |
 | `users` → `passkeys`              | One to many        | Foreign key, cascade on delete                           |
+| `users` → `projects`              | One to many        | Foreign key, cascade on delete                           |
 | `users` → `activity_logs`         | One to many        | Foreign key, cascade on delete                           |
 | `users` → `blocked_ips`           | One to many        | Foreign key, cascade on delete                           |
 | `users` → `sessions`              | One to many        | Application only (`user_id` is indexed, not constrained) |
@@ -98,10 +123,10 @@ Used by the framework, with no relationship to application data.
 | Password reset     | `users.email`                   | `password_reset_tokens`, `users`   |
 | Dashboard overview | `users.name`, `users.email`     | —                                  |
 | Logout             | —                               | `sessions`, `users.remember_token` |
-| Projects           | Current session only            | —                                  |
+| Projects           | `projects`                      | `projects`                         |
 | Settings           | `users.name`, `users.email`     | `users` (name, email, password)    |
 
-Dashboard metrics, chart, activity and projects are static sample data and have no tables. The workspace, notification, photo and display name fields in the settings mockup are out of scope, so they need no columns.
+Dashboard metrics (except the project total), chart and activity are static sample data and have no tables. The workspace, notification, photo and display name fields in the settings mockup are out of scope, so they need no columns.
 
 Two-factor authentication and passkeys are disabled (see the PRD). The `passkeys` table and the `two_factor_*` columns stay in the migrations, unused, so the features can be turned back on.
 

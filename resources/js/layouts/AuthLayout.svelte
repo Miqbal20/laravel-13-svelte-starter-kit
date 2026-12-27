@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { Link } from '@inertiajs/svelte';
+    import { Link, page } from '@inertiajs/svelte';
     import type { Snippet } from 'svelte';
     import LanguageToggle from '@/components/nova/LanguageToggle.svelte';
     import NovaLogo from '@/components/nova/NovaLogo.svelte';
@@ -56,7 +56,7 @@
             </p>
         </div>
         <p class="relative z-10 text-xs text-slate-400">
-            © {year} Nova. {t('auth.panelFooter')}
+            © {year} {page.props.site.title}. {t('auth.panelFooter')}
         </p>
     </aside>
 
@@ -104,7 +104,7 @@
         </main>
 
         <p class="text-center text-xs text-slate-500 lg:hidden">
-            © {year} Nova. {t('landing.rights')}
+            © {year} {page.props.site.title}. {t('landing.rights')}
         </p>
     </div>
 </div>

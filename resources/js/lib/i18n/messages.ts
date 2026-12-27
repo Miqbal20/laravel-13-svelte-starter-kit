@@ -126,7 +126,6 @@ const en = {
     'table.status': 'Status',
     'table.progress': 'Progress',
     'table.due': 'Due date',
-    'table.team': 'Team',
     'status.onTrack': 'On track',
     'status.inProgress': 'In progress',
     'status.planning': 'Planning',
@@ -192,6 +191,23 @@ const en = {
     'settings.deleteConfirm': 'Are you sure you want to delete your account?',
     'settings.deleteExplain':
         'All data will be permanently deleted. Enter your password to confirm.',
+    'sidebar.collapse': 'Collapse sidebar',
+    'sidebar.expand': 'Expand sidebar',
+    'projects.category': 'Category',
+    'projects.edit': 'Edit project',
+    'projects.delete': 'Delete project',
+    'projects.deleteText': 'Delete "{name}"? This cannot be undone.',
+    'settings.general': 'General',
+    'settings.generalTitle': 'General',
+    'settings.generalText':
+        'Branding and search information for the whole site.',
+    'settings.siteTitle': 'Site title',
+    'settings.metaDescription': 'Meta description',
+    'settings.metaKeywords': 'Meta keywords',
+    'settings.logo': 'Logo',
+    'settings.removeLogo': 'Remove logo',
+    'settings.logoHint': 'PNG, JPG or WebP, at most 1 MB.',
+    'activityLog.siteUpdated': 'Site settings updated',
 };
 
 export type MessageKey = keyof typeof en;
@@ -323,7 +339,6 @@ const id: Record<MessageKey, string> = {
     'table.status': 'Status',
     'table.progress': 'Progres',
     'table.due': 'Tenggat',
-    'table.team': 'Tim',
     'status.onTrack': 'Sesuai rencana',
     'status.inProgress': 'Dikerjakan',
     'status.planning': 'Perencanaan',
@@ -390,6 +405,24 @@ const id: Record<MessageKey, string> = {
     'settings.deleteConfirm': 'Yakin ingin menghapus akun Anda?',
     'settings.deleteExplain':
         'Semua data akan dihapus permanen. Masukkan kata sandi untuk konfirmasi.',
+    'sidebar.collapse': 'Ciutkan sidebar',
+    'sidebar.expand': 'Lebarkan sidebar',
+    'projects.category': 'Kategori',
+    'projects.edit': 'Ubah proyek',
+    'projects.delete': 'Hapus proyek',
+    'projects.deleteText':
+        'Hapus "{name}"? Tindakan ini tidak bisa dibatalkan.',
+    'settings.general': 'Umum',
+    'settings.generalTitle': 'Umum',
+    'settings.generalText':
+        'Identitas dan informasi pencarian untuk seluruh situs.',
+    'settings.siteTitle': 'Judul situs',
+    'settings.metaDescription': 'Meta deskripsi',
+    'settings.metaKeywords': 'Meta kata kunci',
+    'settings.logo': 'Logo',
+    'settings.removeLogo': 'Hapus logo',
+    'settings.logoHint': 'PNG, JPG, atau WebP, maksimal 1 MB.',
+    'activityLog.siteUpdated': 'Pengaturan situs diubah',
 };
 
 export const messages = { en, id };

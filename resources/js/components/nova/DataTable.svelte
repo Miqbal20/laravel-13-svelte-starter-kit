@@ -2,7 +2,7 @@
     import type { Snippet } from 'svelte';
     import { Button } from '@/components/ui/button';
     import { t } from '@/lib/i18n';
-    import { filterRows, paginate } from '@/lib/table';
+    import { filterRows, pageList, paginate } from '@/lib/table';
 
     type Column = { key: string; label: string };
     type Filter = {
@@ -29,6 +29,9 @@
         emptyTitle,
         emptyDescription,
         actions,
+        status = $bindable('all'),
+        page = $bindable(1),
+        highlightKey = null,
     }: {
         rows: T[];
         columns: Column[];
@@ -48,10 +51,11 @@
         emptyDescription?: string;
         /** Extra controls on the right of the header. */
         actions?: Snippet;
+        status?: string;
+        page?: number;
+        /** The row with this key glows for a moment. */
+        highlightKey?: string | number | null;
     } = $props();
-
-    let status = $state('all');
-    let page = $state(1);
 
     const matches = $derived(
         filterRows(
@@ -131,7 +135,11 @@
                 </thead>
                 <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
                     {#each view.rows as row (rowKey(row))}
-                        <tr>
+                        <tr
+                            class={rowKey(row) === highlightKey
+                                ? 'row-highlight'
+                                : ''}
+                        >
                             {#each columns as column (column.key)}
                                 <td class="px-6 py-4">
                                     {@render cell(row, column.key)}
@@ -170,12 +178,31 @@
                 >
                     {t('table.previous')}
                 </Button>
-                <span class="text-xs text-slate-500 dark:text-slate-400">
-                    {t('table.page', {
-                        page: view.page,
-                        pageCount: view.pageCount,
-                    })}
-                </span>
+                {#each pageList(view.page, view.pageCount) as number, index (index)}
+                    {#if number === null}
+                        <span class="text-xs text-slate-500" aria-hidden="true">
+                            …
+                        </span>
+                    {:else}
+                        <Button
+                            variant={number === view.page
+                                ? 'default'
+                                : 'ghost'}
+                            size="sm"
+                            class="min-w-8"
+                            aria-label={t('table.page', {
+                                page: number,
+                                pageCount: view.pageCount,
+                            })}
+                            aria-current={number === view.page
+                                ? 'page'
+                                : undefined}
+                            onclick={() => (page = number)}
+                        >
+                            {number}
+                        </Button>
+                    {/if}
+                {/each}
                 <Button
                     variant="outline"
                     size="sm"

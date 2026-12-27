@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\SiteSetting;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -35,8 +36,11 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $site = SiteSetting::current();
+
         return [
             ...parent::share($request),
+            'site' => ['title' => $site->title, 'logoUrl' => $site->logoUrl()],
             'name' => config('app.name'),
             'locale' => app()->getLocale(),
             'auth' => [

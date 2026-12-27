@@ -33,6 +33,7 @@
     <DropdownMenu.Portal>
         <DropdownMenu.Content
             align="end"
+            preventScroll={false}
             sideOffset={8}
             class="z-50 w-60 rounded-xl border border-slate-200 bg-white p-1.5 text-slate-900 shadow-soft dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
         >

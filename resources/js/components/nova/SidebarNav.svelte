@@ -7,9 +7,15 @@
     import { t } from '@/lib/i18n';
     import { toUrl } from '@/lib/utils';
     import { dashboard, projects } from '@/routes';
-    import { edit } from '@/routes/profile';
+    import { edit } from '@/routes/general';
 
-    let { onNavigate }: { onNavigate?: () => void } = $props();
+    let {
+        collapsed = false,
+        onNavigate,
+    }: { collapsed?: boolean; onNavigate?: () => void } = $props();
+
+    // Collapsed, the labels are only read out and shown as tooltips.
+    const label = $derived(collapsed ? 'sr-only' : '');
 
     const item =
         'flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm focus-visible:ring-4 focus-visible:ring-brand-300 focus-visible:outline-hidden';
@@ -26,55 +32,68 @@
 </script>
 
 <div
-    class="flex h-20 shrink-0 items-center border-b border-slate-100 px-6 dark:border-slate-800"
+    class="flex h-20 shrink-0 items-center border-b border-slate-100 dark:border-slate-800 {collapsed
+        ? 'justify-center'
+        : 'px-6'}"
 >
-    <NovaLogo />
+    <NovaLogo compact={collapsed} />
 </div>
 
 <div class="px-4 pt-7">
-    <p class={heading}>{t('sidebar.workspace')}</p>
+    <p class="{heading} {label}">{t('sidebar.workspace')}</p>
     <nav class="mt-3 space-y-1" aria-label={t('nav.main')}>
         <Link
             href={toUrl(dashboard())}
-            class="{item} {onDashboard ? current : idle}"
+            class="{item} {onDashboard ? current : idle} {collapsed
+                ? 'justify-center'
+                : ''}"
+            title={collapsed ? t('common.dashboard') : undefined}
             aria-current={onDashboard ? 'page' : undefined}
             onclick={onNavigate}
         >
-            <LayoutGrid class="size-4" aria-hidden="true" />
-            {t('common.dashboard')}
+            <LayoutGrid class="size-4 shrink-0" aria-hidden="true" />
+            <span class={label}>{t('common.dashboard')}</span>
         </Link>
         <Link
             href={toUrl(projects())}
-            class="{item} {onProjects ? current : idle}"
+            class="{item} {onProjects ? current : idle} {collapsed
+                ? 'justify-center'
+                : ''}"
+            title={collapsed ? t('projects.title') : undefined}
             aria-current={onProjects ? 'page' : undefined}
             onclick={onNavigate}
         >
-            <Folder class="size-4" aria-hidden="true" />
-            {t('projects.title')}
+            <Folder class="size-4 shrink-0" aria-hidden="true" />
+            <span class={label}>{t('projects.title')}</span>
         </Link>
     </nav>
 </div>
 
 <div class="mt-8 px-4">
-    <p class={heading}>{t('sidebar.preferences')}</p>
+    <p class="{heading} {label}">{t('sidebar.preferences')}</p>
     <nav class="mt-3 space-y-1" aria-label={t('sidebar.preferences')}>
         <Link
             href={toUrl(edit())}
-            class="{item} {onSettings ? current : idle}"
+            class="{item} {onSettings ? current : idle} {collapsed
+                ? 'justify-center'
+                : ''}"
+            title={collapsed ? t('sidebar.settings') : undefined}
             aria-current={onSettings ? 'page' : undefined}
             onclick={onNavigate}
         >
-            <Settings class="size-4" aria-hidden="true" />
-            {t('sidebar.settings')}
+            <Settings class="size-4 shrink-0" aria-hidden="true" />
+            <span class={label}>{t('sidebar.settings')}</span>
         </Link>
     </nav>
 </div>
 
-<div class="mt-auto p-4">
-    <div class="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
-        <p class="text-xs font-semibold">{t('sidebar.helpTitle')}</p>
-        <p class="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">
-            {t('sidebar.helpText')}
-        </p>
+{#if !collapsed}
+    <div class="mt-auto p-4">
+        <div class="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
+            <p class="text-xs font-semibold">{t('sidebar.helpTitle')}</p>
+            <p class="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">
+                {t('sidebar.helpText')}
+            </p>
+        </div>
     </div>
-</div>
+{/if}
