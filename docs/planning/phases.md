@@ -84,9 +84,9 @@ Every later screen includes both toggles and takes its text from `resources/js/l
 
 ## Phase 8: Release Readiness
 
-- [ ] Manual check on desktop and mobile widths
-- [ ] Keyboard and focus check on all screens
-- [ ] Add a `README.md` with setup steps, including how to create a user
+- [x] Manual check on desktop and mobile widths
+- [x] Keyboard and focus check on all screens
+- [x] Add a `README.md` with setup steps, including how to create a user
 - [ ] CI passes on GitHub
 
 **Exit:** a fresh clone runs with `composer setup` and `composer run dev`.

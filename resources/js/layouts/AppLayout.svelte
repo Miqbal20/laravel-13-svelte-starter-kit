@@ -114,7 +114,7 @@
             <div class="flex items-center gap-1 sm:gap-3">
                 <!-- Search and notifications are not built yet -->
                 <label
-                    class="hidden items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 md:flex dark:border-slate-800 dark:bg-slate-950"
+                    class="hidden items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 focus-within:border-brand-500 focus-within:ring-4 focus-within:ring-brand-100 md:flex dark:border-slate-800 dark:bg-slate-950 dark:focus-within:ring-brand-900"
                 >
                     <Search class="size-3.5 text-slate-400" />
                     <input
