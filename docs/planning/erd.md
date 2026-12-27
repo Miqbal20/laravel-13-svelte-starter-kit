@@ -1,11 +1,13 @@
 # ERD: Starter Application
 
-Source of truth: `database/migrations`. The screens in the [PRD](prd.md) need **no new tables**.
+Source of truth: `database/migrations`. The activity log and IP blocking added `activity_logs` and `blocked_ips`; the other screens in the [PRD](prd.md) need no tables of their own.
 
 ## 1. Application Tables
 
 ```mermaid
 erDiagram
+    users ||--o{ activity_logs : "has"
+    users ||--o{ blocked_ips : "blocks"
     users ||--o{ sessions : "has"
     users ||--o{ passkeys : "registers"
     users ||--o| password_reset_tokens : "requests (by email)"
@@ -22,6 +24,22 @@ erDiagram
         string remember_token "nullable"
         timestamp created_at "nullable"
         timestamp updated_at "nullable"
+    }
+
+    activity_logs {
+        bigint id PK
+        bigint user_id FK "cascade on delete"
+        string event
+        string ip_address "nullable"
+        text user_agent "nullable"
+        timestamp created_at
+    }
+
+    blocked_ips {
+        bigint id PK
+        bigint user_id FK "cascade on delete"
+        string ip_address "unique per user"
+        timestamp created_at
     }
 
     sessions {
@@ -56,6 +74,8 @@ erDiagram
 | Relationship                      | Type               | Enforced by                                              |
 | --------------------------------- | ------------------ | -------------------------------------------------------- |
 | `users` → `passkeys`              | One to many        | Foreign key, cascade on delete                           |
+| `users` → `activity_logs`         | One to many        | Foreign key, cascade on delete                           |
+| `users` → `blocked_ips`           | One to many        | Foreign key, cascade on delete                           |
 | `users` → `sessions`              | One to many        | Application only (`user_id` is indexed, not constrained) |
 | `users` → `password_reset_tokens` | One to zero or one | Application only, matched on `email`                     |
 

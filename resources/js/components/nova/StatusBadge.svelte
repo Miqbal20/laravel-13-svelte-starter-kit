@@ -1,4 +1,14 @@
-<script lang="ts" module>
+<script module lang="ts">
+    import type { MessageKey } from '@/lib/i18n';
+    import type { ProjectStatus } from '@/lib/sample-data';
+
+    export const statusLabels: Record<ProjectStatus, MessageKey> = {
+        'On track': 'status.onTrack',
+        'In progress': 'status.inProgress',
+        Planning: 'status.planning',
+        Completed: 'status.completed',
+    };
+
     const tones = {
         'On track': 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300',
         'In progress': 'bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300',
@@ -12,18 +22,10 @@
 
 <script lang="ts">
     import { t } from '@/lib/i18n';
-    import type { MessageKey } from '@/lib/i18n';
-
-    const labels: Record<Status, MessageKey> = {
-        'On track': 'status.onTrack',
-        'In progress': 'status.inProgress',
-        Planning: 'status.planning',
-        Completed: 'status.completed',
-    };
 
     let { status }: { status: Status } = $props();
 </script>
 
 <span class="rounded-full px-2.5 py-1 text-xs font-medium {tones[status]}">
-    {t(labels[status])}
+    {t(statusLabels[status])}
 </span>

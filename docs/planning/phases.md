@@ -58,19 +58,20 @@ Every later screen includes both toggles and takes its text from `resources/js/l
 
 **Exit:** matches the mockup; the flow landing → login → dashboard → logout works end to end.
 
-## Phase 6: Projects Page (P-1 to P-5)
+## Phase 6: Projects Page (P-1 to P-5) — done
 
-- [ ] Add the `/projects` route behind `auth` and `verified`
-- [ ] Summary cards and table with the shared components and sample data
-- [ ] Tests: guest is redirected, signed-in user gets the page
+- [x] Add the `/projects` route behind `auth` and `verified`
+- [x] Summary cards and table with the shared components and sample data
+- [x] Tests: guest is redirected, signed-in user gets the page
 
 **Exit:** matches the mockup; search, filter and pagination work.
 
-## Phase 7: Settings Page (S-1 to S-4)
+## Phase 7: Settings Page (S-1 to S-6) — done
 
-- [ ] Apply the mockup layout to the profile and password settings
-- [ ] Settle the open question on account deletion
-- [ ] Keep the existing settings tests passing
+- [x] Apply the mockup layout to the profile and password settings
+- [x] Add the activity log and IP blocking
+- [x] Settle the open question on account deletion
+- [x] Keep the existing settings tests passing
 
 **Exit:** name, email and password changes are saved.
 

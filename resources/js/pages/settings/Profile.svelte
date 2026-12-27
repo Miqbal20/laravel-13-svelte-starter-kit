@@ -1,13 +1,6 @@
 <script module lang="ts">
-    import { edit } from '@/routes/profile';
-
     export const layout = {
-        breadcrumbs: [
-            {
-                title: 'Profile settings',
-                href: edit(),
-            },
-        ],
+        titleKey: 'sidebar.settings',
     };
 </script>
 
@@ -16,90 +9,81 @@
     import ProfileController from '@/actions/App/Http/Controllers/Settings/ProfileController';
     import AppHead from '@/components/AppHead.svelte';
     import DeleteUser from '@/components/DeleteUser.svelte';
-    import Heading from '@/components/Heading.svelte';
     import InputError from '@/components/InputError.svelte';
+    import FormSection from '@/components/nova/FormSection.svelte';
     import TextLink from '@/components/TextLink.svelte';
     import { Button } from '@/components/ui/button';
     import { Input } from '@/components/ui/input';
     import { Label } from '@/components/ui/label';
+    import { t } from '@/lib/i18n';
     import { send } from '@/routes/verification';
 
     const user = $derived(page.props.auth.user);
+    const field =
+        'h-12 rounded-xl border-slate-200 bg-white px-4 dark:border-slate-800 dark:bg-slate-950';
 </script>
 
-<AppHead title="Profile settings" />
+<AppHead title={t('settings.profile')} />
 
-<h1 class="sr-only">Profile settings</h1>
-
-<div class="flex flex-col space-y-6">
-    <Heading
-        variant="small"
-        title="Profile"
-        description="Update your name and email address"
-    />
-
-    <Form
-        {...ProfileController.update.form()}
-        class="space-y-6"
-        options={{ preserveScroll: true }}
-    >
-        {#snippet children({ errors, processing })}
+<Form {...ProfileController.update.form()} options={{ preserveScroll: true }}>
+    {#snippet children({ errors, processing })}
+        <FormSection
+            title={t('settings.profileTitle')}
+            description={t('settings.profileText')}
+        >
             <div class="grid gap-2">
-                <Label for="name">Name</Label>
+                <Label for="name">{t('settings.name')}</Label>
                 <Input
                     id="name"
                     name="name"
-                    class="mt-1 block w-full"
+                    class={field}
                     value={user.name}
                     required
                     autocomplete="name"
-                    placeholder="Full name"
                 />
-                <InputError class="mt-2" message={errors.name} />
+                <InputError message={errors.name} />
             </div>
 
             <div class="grid gap-2">
-                <Label for="email">Email address</Label>
+                <Label for="email">{t('auth.email')}</Label>
                 <Input
                     id="email"
                     type="email"
                     name="email"
-                    class="mt-1 block w-full"
+                    class={field}
                     value={user.email}
                     required
                     autocomplete="username"
-                    placeholder="Email address"
                 />
-                <InputError class="mt-2" message={errors.email} />
+                <InputError message={errors.email} />
             </div>
 
             {#if Boolean(page.props.mustVerifyEmail) && !user.email_verified_at}
-                <div>
-                    <p class="-mt-4 text-sm text-muted-foreground">
-                        Your email address is unverified.
-                        <TextLink href={send()} as="button">
-                            Click here to re-send the verification email.
-                        </TextLink>
-                    </p>
+                <p class="text-sm text-muted-foreground">
+                    {t('settings.unverified')}
+                    <TextLink href={send()} as="button">
+                        {t('auth.resend')}
+                    </TextLink>
+                </p>
 
-                    {#if page.props.status === 'verification-link-sent'}
-                        <div class="mt-2 text-sm font-medium text-green-600">
-                            A new verification link has been sent to your email
-                            address.
-                        </div>
-                    {/if}
-                </div>
+                {#if page.props.status === 'verification-link-sent'}
+                    <p class="text-sm font-medium text-emerald-700" role="status">
+                        {t('auth.verifySent')}
+                    </p>
+                {/if}
             {/if}
 
-            <div class="flex items-center gap-4">
+            {#snippet footer()}
                 <Button
                     type="submit"
                     disabled={processing}
-                    data-test="update-profile-button">Save</Button
+                    data-test="update-profile-button"
                 >
-            </div>
-        {/snippet}
-    </Form>
-</div>
+                    {t('settings.save')}
+                </Button>
+            {/snippet}
+        </FormSection>
+    {/snippet}
+</Form>
 
 <DeleteUser />
