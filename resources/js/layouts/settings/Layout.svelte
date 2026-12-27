@@ -1,15 +1,14 @@
 <script lang="ts">
     import { Link } from '@inertiajs/svelte';
     import type { Snippet } from 'svelte';
-    import Heading from '@/components/Heading.svelte';
-    import { Button } from '@/components/ui/button';
-    import { Separator } from '@/components/ui/separator';
     import { currentUrlState } from '@/lib/currentUrl.svelte';
+    import { t } from '@/lib/i18n';
+    import type { MessageKey } from '@/lib/i18n';
     import { toUrl } from '@/lib/utils';
+    import { index as activity } from '@/routes/activity';
     import { edit as editAppearance } from '@/routes/appearance';
     import { edit as editProfile } from '@/routes/profile';
     import { edit as editSecurity } from '@/routes/security';
-    import type { NavItem } from '@/types';
 
     let {
         children,
@@ -17,63 +16,43 @@
         children?: Snippet;
     } = $props();
 
-    const sidebarNavItems: NavItem[] = [
-        {
-            title: 'Profile',
-            href: editProfile(),
-        },
-        {
-            title: 'Security',
-            href: editSecurity(),
-        },
-        {
-            title: 'Appearance',
-            href: editAppearance(),
-        },
+    const items: { labelKey: MessageKey; href: string }[] = [
+        { labelKey: 'settings.profile', href: toUrl(editProfile()) },
+        { labelKey: 'settings.security', href: toUrl(editSecurity()) },
+        { labelKey: 'activityLog.title', href: toUrl(activity()) },
+        { labelKey: 'settings.appearance', href: toUrl(editAppearance()) },
     ];
 
     const url = currentUrlState();
 </script>
 
-<div class="px-4 py-6">
-    <Heading
-        title="Settings"
-        description="Manage your profile and account settings"
-    />
+<div class="mx-auto max-w-5xl px-4 py-8 sm:px-8">
+    <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">
+        {t('sidebar.settings')}
+    </h1>
+    <p class="mt-2 text-sm text-slate-500">{t('settings.intro')}</p>
 
-    <div class="flex flex-col lg:flex-row lg:space-x-12">
-        <aside class="w-full max-w-xl lg:w-48">
-            <nav
-                class="flex flex-col space-y-1 space-x-0"
-                aria-label="Settings"
-            >
-                {#each sidebarNavItems as item (toUrl(item.href))}
-                    <Button
-                        variant="ghost"
-                        class="w-full justify-start {url.isCurrentUrl(
-                            item.href,
-                            url.currentUrl,
-                        )
-                            ? 'bg-muted'
-                            : ''}"
-                        asChild
-                    >
-                        {#snippet children(props)}
-                            <Link href={toUrl(item.href)} class={props.class}>
-                                {item.title}
-                            </Link>
-                        {/snippet}
-                    </Button>
-                {/each}
-            </nav>
-        </aside>
+    <div class="mt-8 flex flex-col gap-6 lg:flex-row lg:gap-10">
+        <nav
+            class="flex gap-1 overflow-x-auto lg:w-48 lg:shrink-0 lg:flex-col"
+            aria-label={t('sidebar.settings')}
+        >
+            {#each items as item (item.href)}
+                {@const active = url.isCurrentUrl(item.href, url.currentUrl)}
+                <Link
+                    href={item.href}
+                    aria-current={active ? 'page' : undefined}
+                    class="rounded-xl px-3 py-2.5 text-sm whitespace-nowrap focus-visible:ring-4 focus-visible:ring-brand-300 focus-visible:outline-hidden {active
+                        ? 'bg-brand-50 font-semibold text-brand-700 dark:bg-brand-500/15 dark:text-brand-300'
+                        : 'font-medium text-slate-600 hover:bg-white dark:text-slate-400 dark:hover:bg-slate-800'}"
+                >
+                    {t(item.labelKey)}
+                </Link>
+            {/each}
+        </nav>
 
-        <Separator class="my-6 lg:hidden" />
-
-        <div class="flex-1 md:max-w-2xl">
-            <section class="max-w-xl space-y-12">
-                {@render children?.()}
-            </section>
+        <div class="min-w-0 flex-1 space-y-6">
+            {@render children?.()}
         </div>
     </div>
 </div>

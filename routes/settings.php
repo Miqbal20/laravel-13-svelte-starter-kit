@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Settings\ActivityController;
+use App\Http\Controllers\Settings\BlockedIpController;
 use App\Http\Controllers\Settings\ProfileController;
 use App\Http\Controllers\Settings\SecurityController;
 use Illuminate\Auth\Middleware\RequirePassword;
@@ -22,6 +24,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::put('settings/password', [SecurityController::class, 'update'])
         ->middleware('throttle:6,1')
         ->name('user-password.update');
+
+    Route::middleware(RequirePassword::class)->group(function () {
+        Route::get('settings/activity', [ActivityController::class, 'index'])->name('activity.index');
+        Route::post('settings/blocked-ips', [BlockedIpController::class, 'store'])->name('blocked-ips.store');
+        Route::delete('settings/blocked-ips/{blockedIp}', [BlockedIpController::class, 'destroy'])->name('blocked-ips.destroy');
+    });
 
     Route::inertia('settings/appearance', 'settings/Appearance')->name('appearance.edit');
 });

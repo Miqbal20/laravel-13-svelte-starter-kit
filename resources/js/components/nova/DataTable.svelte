@@ -9,6 +9,8 @@
         label: string;
         options: string[];
         value: (row: T) => string;
+        /** Text shown for an option. Defaults to the option itself. */
+        optionLabel?: (option: string) => string;
     };
 
     let {
@@ -26,6 +28,7 @@
         paginated = true,
         emptyTitle,
         emptyDescription,
+        actions,
     }: {
         rows: T[];
         columns: Column[];
@@ -43,6 +46,8 @@
         paginated?: boolean;
         emptyTitle?: string;
         emptyDescription?: string;
+        /** Extra controls on the right of the header. */
+        actions?: Snippet;
     } = $props();
 
     let status = $state('all');
@@ -100,10 +105,13 @@
                 >
                     <option value="all">{filter.label}</option>
                     {#each filter.options as option (option)}
-                        <option value={option}>{option}</option>
+                        <option value={option}>
+                            {filter.optionLabel?.(option) ?? option}
+                        </option>
                     {/each}
                 </select>
             {/if}
+            {@render actions?.()}
         </div>
     </div>
 

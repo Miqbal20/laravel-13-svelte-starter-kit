@@ -1,12 +1,12 @@
 <script lang="ts">
     import { Link, page } from '@inertiajs/svelte';
-    import FileText from '@lucide/svelte/icons/file-text';
+    import Folder from '@lucide/svelte/icons/folder';
     import LayoutGrid from '@lucide/svelte/icons/layout-grid';
     import Settings from '@lucide/svelte/icons/settings';
     import NovaLogo from '@/components/nova/NovaLogo.svelte';
     import { t } from '@/lib/i18n';
     import { toUrl } from '@/lib/utils';
-    import { dashboard } from '@/routes';
+    import { dashboard, projects } from '@/routes';
     import { edit } from '@/routes/profile';
 
     let { onNavigate }: { onNavigate?: () => void } = $props();
@@ -21,6 +21,7 @@
         'px-3 text-[11px] font-bold tracking-widest text-slate-500 uppercase';
 
     const onDashboard = $derived(page.url.startsWith('/dashboard'));
+    const onProjects = $derived(page.url.startsWith('/projects'));
     const onSettings = $derived(page.url.startsWith('/settings'));
 </script>
 
@@ -42,16 +43,15 @@
             <LayoutGrid class="size-4" aria-hidden="true" />
             {t('common.dashboard')}
         </Link>
-        <!-- Reports has no page yet -->
-        <button
-            type="button"
-            class="{item} cursor-default font-medium text-slate-400 dark:text-slate-600"
-            aria-disabled="true"
-            title={t('common.notBuilt')}
+        <Link
+            href={toUrl(projects())}
+            class="{item} {onProjects ? current : idle}"
+            aria-current={onProjects ? 'page' : undefined}
+            onclick={onNavigate}
         >
-            <FileText class="size-4" aria-hidden="true" />
-            {t('sidebar.reports')}
-        </button>
+            <Folder class="size-4" aria-hidden="true" />
+            {t('projects.title')}
+        </Link>
     </nav>
 </div>
 

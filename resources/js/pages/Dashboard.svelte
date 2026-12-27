@@ -5,7 +5,7 @@
 </script>
 
 <script lang="ts">
-    import { page } from '@inertiajs/svelte';
+    import { Link, page } from '@inertiajs/svelte';
     import CircleDot from '@lucide/svelte/icons/circle-dot';
     import Clock from '@lucide/svelte/icons/clock';
     import Folder from '@lucide/svelte/icons/folder';
@@ -15,10 +15,11 @@
     import ActivityChart from '@/components/nova/ActivityChart.svelte';
     import DataTable from '@/components/nova/DataTable.svelte';
     import Modal from '@/components/nova/Modal.svelte';
+    import ProgressBar from '@/components/nova/ProgressBar.svelte';
     import StatCard from '@/components/nova/StatCard.svelte';
     import StatusBadge from '@/components/nova/StatusBadge.svelte';
     import { Button } from '@/components/ui/button';
-    import { formatDate, greetingKey } from '@/lib/format';
+    import { formatDate, formatDueDate, greetingKey } from '@/lib/format';
     import { currentLocale, t } from '@/lib/i18n';
     import {
         activities,
@@ -26,6 +27,8 @@
         projects,
         weeklyActivity,
     } from '@/lib/sample-data';
+    import { toUrl } from '@/lib/utils';
+    import { projects as projectsPage } from '@/routes';
 
     const icons = {
         projects: {
@@ -55,6 +58,12 @@
         now = new Date();
     });
 
+    const activeProjects = projects
+        .filter((project) => project.status !== 'Completed')
+        .slice(0, 3);
+
+    const moreLink =
+        'rounded text-xs font-semibold text-brand-600 hover:text-brand-700 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none dark:text-brand-400';
     const panel =
         'rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6 dark:border-slate-800 dark:bg-slate-900';
 </script>
@@ -116,7 +125,12 @@
         </section>
 
         <section class={panel}>
-            <h2 class="font-semibold">{t('dashboard.recentTitle')}</h2>
+            <div class="flex items-center justify-between gap-3">
+                <h2 class="font-semibold">{t('dashboard.recentTitle')}</h2>
+                <Link href={toUrl(projectsPage())} class={moreLink}>
+                    {t('dashboard.viewAll')}
+                </Link>
+            </div>
             <p class="mt-1 text-xs text-slate-500">
                 {t('dashboard.recentText')}
             </p>
@@ -153,7 +167,7 @@
         <DataTable
             title={t('dashboard.projectsTitle')}
             description={t('dashboard.projectsText')}
-            rows={projects}
+            rows={activeProjects}
             rowKey={(project) => project.id}
             paginated={false}
             columns={[
@@ -164,6 +178,11 @@
                 { key: 'team', label: t('table.team') },
             ]}
         >
+            {#snippet actions()}
+                <Link href={toUrl(projectsPage())} class={moreLink}>
+                    {t('dashboard.seeAll')} <span aria-hidden="true">→</span>
+                </Link>
+            {/snippet}
             {#snippet cell(project, key)}
                 {#if key === 'name'}
                     <p class="font-semibold">{project.name}</p>
@@ -173,25 +192,10 @@
                 {:else if key === 'status'}
                     <StatusBadge status={project.status} />
                 {:else if key === 'progress'}
-                    <div class="flex items-center gap-3">
-                        <progress
-                            class="h-1.5 w-24 overflow-hidden rounded-full [&::-moz-progress-bar]:bg-brand-500 [&::-webkit-progress-bar]:bg-slate-100 dark:[&::-webkit-progress-bar]:bg-slate-800 [&::-webkit-progress-value]:bg-brand-500"
-                            max="100"
-                            value={project.progress}
-                            aria-label={project.name}
-                        ></progress>
-                        <span class="text-xs text-slate-500">
-                            {project.progress}%
-                        </span>
-                    </div>
+                    <ProgressBar value={project.progress} label={project.name} />
                 {:else if key === 'due'}
                     <span class="text-xs text-slate-500">
-                        {formatDate(new Date(project.due), currentLocale(), {
-                            month: 'short',
-                            day: '2-digit',
-                            year: 'numeric',
-                            timeZone: 'UTC',
-                        })}
+                        {formatDueDate(project.due, currentLocale())}
                     </span>
                 {:else}
                     <div class="flex -space-x-2">

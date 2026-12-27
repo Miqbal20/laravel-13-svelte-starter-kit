@@ -93,8 +93,8 @@ Accounts are created by a seeder or by hand, because registration is disabled.
 | D-4 | Must     | The profile menu shows the user's email and a "Log out" action that ends the session and returns to `/` |
 | D-5 | Must     | Metrics, chart, activity and projects use static sample data kept in one place in the frontend          |
 | D-6 | Should   | On small screens the sidebar opens from a menu button                                                   |
-| D-7 | Could    | Controls without a feature (search, notifications, "New project", Reports) are visual only              |
-| D-8 | Must     | The sidebar lists only Dashboard, Reports and Settings                                                  |
+| D-7 | Could    | Controls without a feature (search, notifications, "New project") are visual only                       |
+| D-8 | Must     | The sidebar lists only Dashboard, Projects and Settings                                                 |
 
 ### Shared components
 
@@ -133,6 +133,8 @@ Accounts are created by a seeder or by hand, because registration is disabled.
 | S-2 | Must     | A user can update their name and email                            |
 | S-3 | Must     | A user can change their password after confirming the current one |
 | S-4 | Must     | Only fields that are really saved are shown                       |
+| S-5 | Must     | A user can see the recent sign-ins and changes on their account   |
+| S-6 | Must     | A user can block an IP address from their own account and undo it |
 
 The profile menu and logout are not drawn in the mockup, which shows a placeholder there.
 
@@ -177,8 +179,8 @@ flowchart LR
 | Data table          | Own component, without a table library               |
 | Dark mode           | Supported, with a toggle (replaces "light only")     |
 | Languages           | English and Indonesian, without an i18n library      |
-| Sidebar menu        | Dashboard, Reports and Settings only                 |
-| Projects access     | From the dashboard links, not from the sidebar       |
+| Sidebar menu        | Dashboard, Projects and Settings only                |
+| Projects access     | From the sidebar and the dashboard links             |
 
 ## 12. Open Questions
 
